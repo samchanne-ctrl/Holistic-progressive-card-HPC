@@ -1,0 +1,3749 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>समग्र प्रगती पत्रक (HPC) — पायाभूत व पूर्वतयारी स्तर | जि. प. प्रा. शाळा, महागाव</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --saffron: #E66A1F;
+      --saffron-dark: #C45210;
+      --saffron-light: #FFF3E8;
+      --saffron-mid: #FDE0C8;
+      --brown: #5A2D0C;
+      --cream: #FFFDF7;
+      --paper: #FFFFFF;
+      --border: #E2CBB8;
+      --text: #2A1B12;
+      --muted: #6E5849;
+      --green: #2E7D32;
+      --purple: #6A1B9A;
+      --yellow-bg: #FFE8A3;
+      --shadow: 0 4px 18px rgba(90, 45, 12, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans Devanagari', 'Nirmala UI', 'Mangal', system-ui, -apple-system, sans-serif;
+      background: #F4ECE4;
+      color: var(--text);
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    /* ================= TOP HEADER ================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(135deg, var(--brown) 0%, #7C3D12 55%, var(--saffron-dark) 100%);
+      color: #fff;
+      padding: 8px 12px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.18);
+    }
+    .topbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      max-width: 1500px;
+      margin: 0 auto;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; }
+    .brand-title { font-size: 15px; font-weight: 800; letter-spacing: 0.2px; }
+    .brand-sub { font-size: 11px; opacity: 0.92; }
+
+    .icon-btn {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: inherit;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .icon-btn:hover { background: rgba(255,255,255,0.26); }
+    .icon-btn:active { transform: scale(0.98); }
+    .icon-btn.accent { background: var(--saffron); border-color: #FFB07C; }
+    .icon-btn.accent:hover { background: #F07A30; }
+    .icon-btn.green { background: #2E7D32; border-color: #81C784; }
+    .icon-btn.green:hover { background: #388E3C; }
+
+    .controls-bar {
+      background: #FFF9F3;
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px;
+    }
+    .controls-inner {
+      max-width: 1500px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .class-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--brown);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+    .pill-btn:hover { background: var(--saffron-light); border-color: var(--saffron); }
+    .pill-btn.active { background: var(--saffron); color: #fff; border-color: var(--saffron-dark); }
+
+    .student-switcher { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .student-select {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--brown);
+      background: #fff;
+      border: 1.5px solid var(--saffron);
+      border-radius: 8px;
+      padding: 6px 10px;
+      min-width: 240px;
+      max-width: 100%;
+    }
+    .nav-sm-btn {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      color: var(--brown);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .nav-sm-btn:hover { background: var(--saffron-light); border-color: var(--saffron); }
+
+    .status-banner {
+      display: none;
+      background: #FFEBEE;
+      color: #B71C1C;
+      border-bottom: 1px solid #EF9A9A;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .status-banner.show { display: block; }
+
+    /* ================= LAYOUT ================= */
+    .app-shell {
+      display: flex;
+      max-width: 1500px;
+      margin: 0 auto;
+      min-height: calc(100vh - 110px);
+      position: relative;
+    }
+    .sidebar {
+      width: 275px;
+      flex-shrink: 0;
+      background: #FFFDF9;
+      border-right: 1px solid var(--border);
+      padding: 10px 8px 24px;
+      overflow-y: auto;
+      max-height: calc(100vh - 104px);
+      position: sticky;
+      top: 104px;
+      transition: transform 0.2s ease;
+    }
+    .sidebar-header {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--brown);
+      padding: 4px 8px 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-bottom: 3px;
+      font-size: 12.5px;
+      color: var(--text);
+      border: 1px solid transparent;
+      transition: background 0.12s;
+    }
+    .nav-item:hover { background: var(--saffron-light); }
+    .nav-item.active { background: var(--saffron); color: #fff; font-weight: 700; }
+    .nav-item-main { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; }
+    .nav-dot { width: 8px; height: 8px; border-radius: 50%; background: #D5C2B3; flex-shrink: 0; }
+    .nav-dot.done { background: #43A047; }
+    .nav-item.active .nav-dot { background: #FFF; }
+    .nav-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-print-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 13px;
+      padding: 2px 5px;
+      border-radius: 5px;
+      opacity: 0.78;
+    }
+    .nav-print-btn:hover { opacity: 1; background: rgba(0,0,0,0.08); }
+
+    .main-area { flex: 1; padding: 16px; min-width: 0; }
+
+    /* ================= A4 PAGE CARD ================= */
+    .hpc-page {
+      display: none;
+      background: var(--paper);
+      max-width: 880px;
+      margin: 0 auto 24px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .hpc-page.active-view { display: block; }
+
+    .page-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #FFF6EE;
+      border-bottom: 1.5px solid var(--saffron-mid);
+      padding: 8px 14px;
+    }
+    .page-toolbar-title { font-size: 13px; font-weight: 800; color: var(--brown); }
+    .page-toolbar-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .btn-print-page {
+      background: var(--saffron);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-print-page:hover { background: var(--saffron-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--brown);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-outline:hover { background: var(--saffron-light); border-color: var(--saffron); }
+
+    .page-body { padding: 20px 24px 18px; background: var(--cream); position: relative; }
+    .page-footer-num {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 8px 0 4px;
+      border-top: 1px dashed var(--border);
+      margin-top: 14px;
+    }
+
+    /* ================= FORM ELEMENTS ================= */
+    .section-banner {
+      background: var(--saffron);
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      text-align: center;
+      margin-bottom: 12px;
+      letter-spacing: 0.3px;
+    }
+    .sub-banner {
+      background: var(--saffron-mid);
+      color: var(--brown);
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 5px 12px;
+      border-radius: 6px;
+      margin: 12px 0 8px;
+      border-left: 4px solid var(--saffron);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+
+    .field { display: flex; flex-direction: column; gap: 3px; }
+    .field label { font-size: 11.5px; font-weight: 700; color: var(--brown); }
+    .field input[type="text"],
+    .field input[type="date"],
+    .field input[type="number"],
+    .field select,
+    .field textarea {
+      font-family: inherit;
+      font-size: 13px;
+      padding: 6px 9px;
+      border: 1px solid #D9BFA9;
+      border-radius: 6px;
+      background: #fff;
+      color: var(--text);
+      width: 100%;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--saffron);
+      box-shadow: 0 0 0 2px rgba(230, 106, 31, 0.16);
+    }
+    textarea { resize: vertical; min-height: 60px; font-family: inherit; width: 100%; padding: 6px 8px; border: 1px solid #D9BFA9; border-radius: 6px; font-size: 12.5px; }
+
+    .print-mirror {
+      display: none;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 12.5px;
+      line-height: 1.45;
+      padding: 5px 7px;
+      border: 1px solid #D9BFA9;
+      border-radius: 6px;
+      background: #fff;
+      min-height: 44px;
+    }
+
+    /* ================= TABLES ================= */
+    .table-wrap { overflow-x: auto; margin: 8px 0; }
+    table.hpc-table { width: 100%; border-collapse: collapse; font-size: 12px; background: #fff; }
+    table.hpc-table th, table.hpc-table td {
+      border: 1px solid #D3B8A2;
+      padding: 5px 6px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    table.hpc-table th { background: var(--saffron-mid); color: var(--brown); font-weight: 800; }
+    table.hpc-table td.left { text-align: left; }
+    .att-input {
+      width: 44px;
+      text-align: center;
+      border: 1px solid #E2CBB8;
+      border-radius: 4px;
+      padding: 3px 2px;
+      font-family: inherit;
+      font-size: 12px;
+    }
+    .att-reason {
+      width: 100%;
+      min-width: 46px;
+      border: 1px solid #E2CBB8;
+      border-radius: 4px;
+      padding: 2px 3px;
+      font-family: inherit;
+      font-size: 11px;
+    }
+
+    /* ================= PHOTO BOX ================= */
+    .photo-box {
+      border: 2px dashed var(--saffron);
+      border-radius: 10px;
+      background: #FFF9F2;
+      width: 125px;
+      height: 145px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .photo-box img { width: 100%; height: 100%; object-fit: cover; }
+    .photo-placeholder { text-align: center; font-size: 11px; color: var(--muted); padding: 6px; }
+
+    /* ================= CHECKBOX CHIPS ================= */
+    .chip-grid { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 6px; }
+    .chip-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #fff;
+      border: 1px solid #D9BFA9;
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-size: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .chip-label input { accent-color: var(--saffron); width: 15px; height: 15px; }
+
+    /* ================= PAGE 0 COVER ================= */
+    .cover-wrap {
+      background: linear-gradient(180deg, #FFF7EE 0%, #FFE4C8 48%, #FFFDF7 100%);
+      border: 4px solid var(--saffron);
+      border-radius: 12px;
+      padding: 22px;
+      text-align: center;
+    }
+    .cover-logos {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--saffron-mid);
+    }
+    .cover-title-box {
+      background: linear-gradient(135deg, var(--saffron) 0%, var(--saffron-dark) 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 20px 18px;
+      margin: 14px auto;
+      max-width: 640px;
+      box-shadow: 0 8px 20px rgba(230, 106, 31, 0.25);
+    }
+    .cover-title-box h1 { margin: 0 0 6px; font-size: 27px; font-weight: 800; }
+    .cover-title-box .stage-tag {
+      display: inline-block;
+      background: #FFF3E8;
+      color: var(--brown);
+      font-weight: 800;
+      font-size: 15px;
+      padding: 4px 18px;
+      border-radius: 999px;
+      margin-top: 6px;
+    }
+    .cover-student-card {
+      background: #fff;
+      border: 2px solid var(--saffron);
+      border-radius: 12px;
+      padding: 14px 18px;
+      max-width: 640px;
+      margin: 18px auto 8px;
+      text-align: left;
+    }
+    .progress-bar-bg { height: 10px; background: #F1DFD0; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--saffron), #2E7D32); width: 0%; transition: width 0.25s; }
+
+    /* ================= PAGE 2 SCRAPBOOK ================= */
+    .scrapbook { background: var(--yellow-bg); border: 3px solid #E5B94B; border-radius: 14px; padding: 16px; }
+    .scrap-top { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; margin-bottom: 14px; }
+    .draw-card { background: #FFFDF7; border: 2.5px solid #2A1B12; border-radius: 14px; padding: 10px; }
+    .draw-card.family { border-color: #2E7D32; }
+    .draw-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--brown);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .draw-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 190px;
+      background: #fff;
+      border: 1.5px dashed #C7B299;
+      border-radius: 10px;
+      overflow: hidden;
+      touch-action: none;
+    }
+    .draw-canvas-wrap canvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
+    .draw-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 6px; }
+    .color-dot {
+      width: 20px; height: 20px; border-radius: 50%; border: 2px solid #fff;
+      box-shadow: 0 0 0 1px #999; cursor: pointer; padding: 0;
+    }
+    .color-dot.active { box-shadow: 0 0 0 2px var(--saffron); transform: scale(1.15); }
+    .balloon-box {
+      background: linear-gradient(135deg, #8E24AA, #6A1B9A);
+      color: #fff;
+      border-radius: 50% 50% 48% 48% / 55% 55% 45% 45%;
+      padding: 16px 14px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(106, 27, 154, 0.25);
+    }
+    .cloud-box { background: #fff; border: 2px solid #0288D1; border-radius: 24px; padding: 12px 14px; text-align: center; }
+    .friends-box { background: #fff; border: 3px solid #0277BD; border-radius: 12px; padding: 10px 12px; }
+    .dream-box { background: #fff; border: 3px solid #8E24AA; border-radius: 12px; padding: 10px 12px; margin-top: 10px; }
+    .fav-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .fav-card { background: #fff; border-radius: 10px; padding: 8px 10px; border-top: 4px solid var(--saffron); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+
+    /* ================= RUBRIC & ASSESSMENT ================= */
+    .rubric-choice { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; font-size: 12px; cursor: pointer; margin-bottom: 4px; }
+    .rubric-choice input { accent-color: var(--saffron); width: 16px; height: 16px; }
+    .rubric-cell.selected { background: #FFF2E5; }
+
+    /* Part B In-Place Pickers */
+    .picker-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 6px;
+      background: #FFF8F1;
+      border: 1px solid #EBD5C1;
+      border-radius: 7px;
+      padding: 5px 7px;
+    }
+    .picker-select {
+      flex: 1;
+      min-width: 170px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 7px;
+      border: 1px solid var(--saffron);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--brown);
+    }
+    .picker-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--brown);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .picker-btn:hover { background: var(--saffron-light); border-color: var(--saffron); }
+    .picker-btn.accent { background: var(--saffron); color: #fff; border-color: var(--saffron-dark); }
+    .picker-btn.accent:hover { background: var(--saffron-dark); }
+    .picker-hint { font-size: 10.5px; color: var(--muted); margin-bottom: 4px; }
+    .picker-drawer {
+      display: none;
+      background: #FFFDF9;
+      border: 1px solid var(--saffron-mid);
+      border-radius: 7px;
+      padding: 7px 9px;
+      margin-bottom: 6px;
+      max-height: 175px;
+      overflow-y: auto;
+    }
+    .picker-drawer.open { display: block; }
+    .picker-drawer-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      font-size: 11.5px;
+      padding: 3px 0;
+      cursor: pointer;
+      border-bottom: 1px dashed #F0DFD0;
+    }
+    .picker-drawer-item:last-child { border-bottom: none; }
+    .picker-drawer-item input { margin-top: 3px; accent-color: var(--saffron); }
+    .cg-badge {
+      display: inline-block;
+      background: var(--saffron-mid);
+      color: var(--brown);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 4px;
+      margin-right: 4px;
+    }
+    .act-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+    .act-chip {
+      background: #FFF;
+      border: 1px solid #DFC2A8;
+      color: var(--brown);
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+    }
+    .act-chip:hover { background: var(--saffron-light); border-color: var(--saffron); }
+    .rubric-status-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1.5px solid #D9BFA9;
+      background: #FFF;
+      color: var(--brown);
+      border-radius: 6px;
+      padding: 4px 7px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      margin-bottom: 5px;
+    }
+    .rubric-status-btn.active {
+      background: #E8F5E9;
+      border-color: #2E7D32;
+      color: #1B5E20;
+    }
+    .rubric-cell.selected { background: #F1F8E9; border: 2px solid #43A047; }
+    .rubric-select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 11px;
+      padding: 3px 5px;
+      border: 1px solid #D9BFA9;
+      border-radius: 5px;
+      background: #FFFDF9;
+      color: var(--brown);
+      margin-bottom: 5px;
+    }
+
+    .feedback-top {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 14px;
+      align-items: start;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: #fff;
+      margin-bottom: 12px;
+    }
+    .assess-block { border: 1.5px solid var(--border); border-radius: 10px; background: #fff; padding: 10px; margin-bottom: 12px; }
+    .assess-row { display: grid; grid-template-columns: 108px 1fr 1fr 1.45fr; gap: 8px; align-items: stretch; }
+    .assess-badge {
+      border-radius: 8px; color: #fff; font-weight: 800; font-size: 12.5px;
+      display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px;
+    }
+    .assess-badge.self { background: #6A4C93; }
+    .assess-badge.peer { background: #1565C0; }
+    .assess-col { border-radius: 8px; overflow: hidden; border: 1px solid #E5D5C8; display: flex; flex-direction: column; }
+    .assess-col-head { color: #fff; font-size: 11px; font-weight: 700; text-align: center; padding: 5px 6px; }
+    .assess-col-body { display: flex; justify-content: space-around; align-items: center; padding: 6px 4px; gap: 3px; flex: 1; }
+    .circle-opt {
+      background: transparent;
+      border: 2px solid transparent;
+      border-radius: 50%;
+      padding: 4px 3px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text);
+      min-width: 44px;
+      transition: transform 0.12s;
+    }
+    .circle-opt:hover { transform: scale(1.06); }
+    .circle-opt.circled {
+      border: 2.5px solid #E65100;
+      background: rgba(255, 152, 0, 0.15);
+      box-shadow: 0 0 0 2px rgba(230, 81, 0, 0.18);
+    }
+
+    .home-res-grid { display: grid; grid-template-columns: repeat(9, 1fr); gap: 6px; margin: 8px 0 10px; }
+    .home-res-card {
+      background: #FFFDF9;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 3px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .home-res-card.checked { background: #FFF3E0; border-color: var(--saffron); }
+
+    /* ================= CREDIT HIGHLIGHT & SIGNATURES ================= */
+    .credit-card {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #fff;
+      margin-bottom: 12px;
+    }
+    .credit-card.current-grade {
+      border: 2.5px solid var(--saffron);
+      background: #FFF9F2;
+      box-shadow: 0 4px 14px rgba(230, 106, 31, 0.14);
+    }
+    .credit-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .current-grade-badge {
+      display: inline-block;
+      background: var(--saffron);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+    .sign-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 12px 10px;
+      text-align: center;
+    }
+    .sign-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 76px;
+      border-top: 1px dashed #D3B8A2;
+      padding-top: 34px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brown);
+    }
+
+    /* ================= MODALS & TOAST ================= */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 15, 5, 0.55);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 820px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.28);
+    }
+    .modal-box.sm { max-width: 460px; }
+    .modal-head {
+      background: var(--brown);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 15px;
+    }
+    .modal-body { padding: 14px 16px; overflow-y: auto; flex: 1; }
+    .modal-foot {
+      padding: 10px 16px;
+      border-top: 1px solid var(--border);
+      background: #FFF9F3;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: var(--brown);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      z-index: 300;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.22s;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 960px) {
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        max-height: 100vh;
+        z-index: 120;
+        transform: translateX(-105%);
+        box-shadow: 4px 0 24px rgba(0,0,0,0.22);
+      }
+      .sidebar.mobile-open { transform: translateX(0); }
+      .assess-row, .feedback-top, .scrap-top { grid-template-columns: 1fr; }
+      .home-res-grid { grid-template-columns: repeat(3, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .grid-2, .grid-3, .fav-grid, .sign-grid { grid-template-columns: 1fr; }
+      .page-body { padding: 12px; }
+      .cover-title-box h1 { font-size: 21px; }
+    }
+
+    /* ================= A4 PRINT ENGINE ================= */
+    @page { size: A4 portrait; margin: 8mm; }
+    @media print {
+      html, body {
+        background: #fff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .topbar, .controls-bar, .sidebar, .page-toolbar, .draw-tools, .no-print, .modal-backdrop, .toast, .status-banner {
+        display: none !important;
+      }
+      .app-shell, .main-area { display: block !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+      .hpc-page {
+        display: none !important;
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+        max-width: none !important;
+        page-break-after: always;
+        break-after: page;
+      }
+      body.print-subset .hpc-page.print-active { display: block !important; }
+      body.print-subset .hpc-page.print-active:last-of-type { page-break-after: auto; break-after: auto; }
+      .page-body { padding: 6px 8px !important; background: #fff !important; }
+      textarea { display: none !important; }
+      .print-mirror { display: block !important; }
+      input, select { border-color: #B89F8B !important; background: #fff !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="status-banner" class="status-banner"></div>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand">
+        <button id="btn-toggle-sidebar" class="icon-btn" title="पृष्ठ यादी">☰ पृष्ठे</button>
+        <div>
+          <div class="brand-title">समग्र प्रगती पत्रक (HPC) — जि.प.प्रा.शा. महागाव</div>
+          <div class="brand-sub">पायाभूत व पूर्वतयारी स्तर (इयत्ता १ ली ते ५ वी) • ता. वसमत, जि. हिंगोली • UDISE+: 27160307701</div>
+        </div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+        <button id="btn-open-roster" class="icon-btn green">👥 विद्यार्थी यादी (<span id="total-stu-count">६३</span>)</button>
+        <button id="btn-print-current" class="icon-btn accent">🖨️ हे पृष्ठ</button>
+        <button id="btn-open-print-modal" class="icon-btn">📑 निवडक पृष्ठे</button>
+        <button id="btn-print-all" class="icon-btn">📘 संपूर्ण पत्रक</button>
+        <button id="btn-export-json" class="icon-btn" title="बॅकअप डाउनलोड">💾 बॅकअप</button>
+        <label class="icon-btn" title="बॅकअप आयात करा" style="cursor:pointer;">
+          📂 आयात
+          <input type="file" id="input-import-json" accept=".json" style="display:none;" />
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <!-- CLASS FILTER & STUDENT SWITCHER -->
+  <div class="controls-bar">
+    <div class="controls-inner">
+      <div id="class-pills" class="class-pills"></div>
+      <div class="student-switcher">
+        <button id="btn-prev-student" class="nav-sm-btn" title="मागील विद्यार्थी">◀</button>
+        <select id="student-select" class="student-select" aria-label="विद्यार्थी निवडा"></select>
+        <button id="btn-next-student" class="nav-sm-btn" title="पुढील विद्यार्थी">▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN SHELL -->
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <span>📑 सर्व २२ पृष्ठे (HPC)</span>
+        <button id="btn-close-sidebar" class="btn-outline" style="padding:2px 7px;">✕</button>
+      </div>
+      <div id="sidebar-list"></div>
+    </aside>
+    <main id="pages-container" class="main-area"></main>
+  </div>
+
+  <!-- ROSTER MANAGER MODAL -->
+  <div id="roster-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span>👥 विद्यार्थी यादी व्यवस्थापन — जि. प. प्रा. शाळा, महागाव</span>
+        <button data-close-modal="roster-modal" class="icon-btn" style="padding:3px 9px;">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; margin-bottom:10px;">
+          <input type="text" id="roster-search" placeholder="नाव, हजेरी क्र., जी.आर. किंवा PEN शोधा..." style="flex:1; min-width:200px; padding:7px 10px; border:1px solid var(--border); border-radius:8px; font-family:inherit;" />
+          <select id="roster-class-filter" style="padding:7px 10px; border:1px solid var(--border); border-radius:8px; font-family:inherit; font-weight:700;">
+            <option value="ALL">सर्व इयत्ता</option>
+            <option value="Grade 1">इयत्ता १ ली</option>
+            <option value="Grade 2">इयत्ता २ री</option>
+            <option value="Grade 3">इयत्ता ३ री</option>
+            <option value="Grade 4">इयत्ता ४ थी</option>
+            <option value="Grade 5">इयत्ता ५ वी</option>
+          </select>
+          <button id="btn-toggle-add-stu" class="btn-print-page">➕ नवीन विद्यार्थी</button>
+          <button id="btn-reset-roster" class="btn-outline">🔄 मूळ ६३ विद्यार्थी रीसेट</button>
+        </div>
+
+        <div id="roster-form-box" style="display:none; background:#FFF6EE; border:1.5px solid var(--saffron); border-radius:10px; padding:12px; margin-bottom:12px;">
+          <div id="roster-form-title" style="font-weight:800; color:var(--brown); margin-bottom:8px;">नवीन विद्यार्थी जोडा</div>
+          <input type="hidden" id="rf-edit-id" />
+          <div class="grid-3">
+            <div class="field"><label>विद्यार्थ्याचे पूर्ण नाव *</label><input type="text" id="rf-name" /></div>
+            <div class="field">
+              <label>इयत्ता</label>
+              <select id="rf-grade">
+                <option value="Grade 1">इयत्ता १ ली</option>
+                <option value="Grade 2">इयत्ता २ री</option>
+                <option value="Grade 3">इयत्ता ३ री</option>
+                <option value="Grade 4">इयत्ता ४ थी</option>
+                <option value="Grade 5">इयत्ता ५ वी</option>
+                <option value="BV1">बालवाटिका १</option>
+                <option value="BV2">बालवाटिका २</option>
+                <option value="BV3">बालवाटिका ३</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>लिंग</label>
+              <select id="rf-gender">
+                <option value="मुलगा">मुलगा</option>
+                <option value="मुलगी">मुलगी</option>
+              </select>
+            </div>
+            <div class="field"><label>वडिलांचे नाव</label><input type="text" id="rf-father" /></div>
+            <div class="field"><label>आईचे नाव</label><input type="text" id="rf-mother" /></div>
+            <div class="field"><label>जन्मतारीख</label><input type="date" id="rf-dob" /></div>
+            <div class="field"><label>हजेरी क्र.</label><input type="text" id="rf-roll" /></div>
+            <div class="field"><label>जी.आर. क्र.</label><input type="text" id="rf-reg" /></div>
+            <div class="field"><label>APAAR ID / PEN क्रमांक</label><input type="text" id="rf-apaar" /></div>
+          </div>
+          <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:10px;">
+            <button id="btn-cancel-rf" class="btn-outline">रद्द करा</button>
+            <button id="btn-save-rf" class="btn-print-page">✓ जतन करा</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="hpc-table">
+            <thead>
+              <tr>
+                <th>क्र.</th>
+                <th>इयत्ता</th>
+                <th>विद्यार्थ्याचे नाव</th>
+                <th>लिंग</th>
+                <th>वडील / आई</th>
+                <th>GR / PEN</th>
+                <th>कृती</th>
+              </tr>
+            </thead>
+            <tbody id="roster-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button data-close-modal="roster-modal" class="btn-outline">बंद करा</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SELECTIVE PRINT MODAL -->
+  <div id="print-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span>📑 निवडक पृष्ठे प्रिंट करा (A4 PDF)</span>
+        <button data-close-modal="print-modal" class="icon-btn" style="padding:3px 9px;">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">
+          <button class="btn-print-page" data-print-preset="smart">⭐ सध्याच्या विद्यार्थ्यासाठी योग्य पृष्ठे</button>
+          <button class="btn-outline" data-print-preset="all">सर्व पृष्ठे (२२)</button>
+          <button class="btn-outline" data-print-preset="partA">फक्त भाग-अ (पृ. १–२)</button>
+          <button class="btn-outline" data-print-preset="partB">भाग-ब (सर्व क्षेत्रे)</button>
+          <button class="btn-outline" data-print-preset="partC">भाग-क व श्रेयांक (पृ. १५–२०)</button>
+          <button class="btn-outline" data-print-preset="none">सर्व काढा</button>
+        </div>
+        <div id="print-checkbox-grid" class="grid-2"></div>
+      </div>
+      <div class="modal-foot">
+        <button data-close-modal="print-modal" class="btn-outline">रद्द करा</button>
+        <button id="btn-run-selected-print" class="btn-print-page">🖨️ निवडलेली पृष्ठे प्रिंट करा</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRM MODAL -->
+  <div id="confirm-modal" class="modal-backdrop">
+    <div class="modal-box sm">
+      <div class="modal-head">
+        <span id="confirm-title">खात्री करा</span>
+        <button data-close-modal="confirm-modal" class="icon-btn" style="padding:3px 9px;">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-msg" style="margin:4px 0; font-size:14px;"></p>
+      </div>
+      <div class="modal-foot">
+        <button data-close-modal="confirm-modal" class="btn-outline">नाही</button>
+        <button id="btn-confirm-yes" class="btn-print-page">होय, पुढे चला</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    window.onerror = function (msg) {
+      const b = document.getElementById('status-banner');
+      if (b) {
+        b.textContent = 'तांत्रिक सूचना: ' + msg;
+        b.classList.add('show');
+      }
+      return false;
+    };
+
+    const STORAGE_KEY = 'zpps_mahagaon_hpc_v7';
+    const LEGACY_KEYS = ['zpps_mahagaon_hpc_v6', 'zpps_mahagaon_hpc_v5', 'zpps_mahagaon_hpc_v4'];
+
+    const SCHOOL_DEFAULTS = {
+      schoolName: 'जिल्हा परिषद प्राथमिक शाळा, महागाव',
+      address: 'मु. पो. महागाव, ता. वसमत, जि. हिंगोली',
+      village: 'महागाव',
+      brc: 'वसमत',
+      crc: 'आंबा',
+      district: 'हिंगोली',
+      state: 'महाराष्ट्र',
+      pinCode: '431512',
+      udise: '27160307701',
+      section: 'अ'
+    };
+
+    const CLASS_TEACHERS = {
+      'Grade 1': 'श्री. वानखेडे डी. एन.',
+      'Grade 2': 'श्री. चन्ने एस. व्ही.',
+      'Grade 3': 'श्री. चन्ने एस. व्ही.',
+      'Grade 4': 'श्री. कुबडे बी. के. (मुख्याध्यापक)',
+      'Grade 5': 'श्री. वानखेडे डी. एन.'
+    };
+
+    const GRADE_LABELS = {
+      'BV1': 'बालवाटिका १',
+      'BV2': 'बालवाटिका २',
+      'BV3': 'बालवाटिका ३',
+      'Grade 1': 'इयत्ता १ ली',
+      'Grade 2': 'इयत्ता २ री',
+      'Grade 3': 'इयत्ता ३ री',
+      'Grade 4': 'इयत्ता ४ थी',
+      'Grade 5': 'इयत्ता ५ वी'
+    };
+
+    const MONTHS = ['एप्रिल', 'मे', 'जून', 'जुलै', 'ऑगस्ट', 'सप्टेंबर', 'ऑक्टोबर', 'नोव्हेंबर', 'डिसेंबर', 'जानेवारी', 'फेब्रुवारी', 'मार्च'];
+    const MARATHI_MONTHS = ['जानेवारी', 'फेब्रुवारी', 'मार्च', 'एप्रिल', 'मे', 'जून', 'जुलै', 'ऑगस्ट', 'सप्टेंबर', 'ऑक्टोबर', 'नोव्हेंबर', 'डिसेंबर'];
+
+    const INTEREST_LIST = [
+      'वाचन', 'नृत्य / गायन / वाद्य', 'खेळ', 'सर्जनशील लेखन',
+      'बागकाम', 'योग', 'कला', 'हस्तकला', 'स्वयंपाक', 'घरकामात सहभाग', 'इतर'
+    ];
+
+    const HOME_RESOURCES = [
+      { id: 'books', label: 'पुस्तके व मासिके', icon: '📚' },
+      { id: 'news', label: 'वर्तमानपत्रे', icon: '📰' },
+      { id: 'toys', label: 'खेळणी व क्रीडा', icon: '🏏' },
+      { id: 'phone', label: 'फोन व संगणक', icon: '💻' },
+      { id: 'internet', label: 'इंटरनेट', icon: '🌐' },
+      { id: 'radio', label: 'रेडिओ', icon: '📻' },
+      { id: 'broadcast', label: 'प्रसारण', icon: '📢' },
+      { id: 'tv', label: 'टी.व्ही.', icon: '📺' },
+      { id: 'cwd', label: 'दिव्यांग साधने', icon: '♿' }
+    ];
+
+    const DOMAINS = [
+      {
+        idx: 0, title: 'क्षेत्र १: शारीरिक विकास', short: 'शारीरिक विकास', oddPage: 3, evenPage: 4,
+        goals: [
+          'CG1 - आरोग्यदायी व सुरक्षित सवयी विकसित करणे',
+          'CG2 - संवेदनक्षमतेत तीक्ष्णता विकसित करणे',
+          'CG3 - तंदुरुस्त व लवचिक शरीर विकसित करणे'
+        ]
+      },
+      {
+        idx: 1, title: 'क्षेत्र २: सामाजिक-भावनिक आणि नैतिक विकास', short: 'सामाजिक-भावनिक विकास', oddPage: 5, evenPage: 6,
+        goals: [
+          'CG4 - भावनिक बुद्धिमत्ता विकसित करणे व सामाजिक नियमांना सकारात्मक प्रतिसाद देणे',
+          'CG5 - उत्पादक कार्य व \'सेवा\' याबद्दल सकारात्मक दृष्टिकोन विकसित करणे',
+          'CG6 - सभोवतालच्या नैसर्गिक पर्यावरणाबद्दल सकारात्मक आदर विकसित करणे'
+        ]
+      },
+      {
+        idx: 2, title: 'क्षेत्र ३: बोधात्मक विकास', short: 'बोधात्मक विकास', oddPage: 7, evenPage: 8,
+        goals: [
+          'CG7 - निरीक्षण व तार्किक विचाराद्वारे सभोवतालच्या जगाचा अर्थ लावणे',
+          'CG8 - संख्या, आकार व मोजमाप याद्वारे गणितीय समज विकसित करणे'
+        ]
+      },
+      {
+        idx: 3, title: 'क्षेत्र ४: भाषा आणि साक्षरता विकास', short: 'भाषा व साक्षरता', oddPage: 9, evenPage: 10,
+        goals: [
+          'CG9 - दोन भाषांमध्ये दैनंदिन संवादासाठी प्रभावी संवाद कौशल्य विकसित करणे',
+          'CG10 - भाषा १ मध्ये वाचन व लेखनात प्रवाहीपणा विकसित करणे',
+          'CG11 - भाषा २ मध्ये वाचन व लेखनाची सुरुवात करणे'
+        ]
+      },
+      {
+        idx: 4, title: 'क्षेत्र ५: सौंदर्यात्मक आणि सांस्कृतिक विकास', short: 'सौंदर्यात्मक विकास', oddPage: 11, evenPage: 12,
+        goals: [
+          'CG12 - दृश्य व सादरीकरण कलांमध्ये क्षमता व संवेदनशीलता विकसित करणे आणि कलेतून भावना आनंददायीपणे व्यक्त करणे'
+        ]
+      },
+      {
+        idx: 5, title: 'क्षेत्र ५.१: सकारात्मक अध्ययन सवयी', short: 'सकारात्मक अध्ययन सवयी', oddPage: 13, evenPage: 14,
+        goals: [
+          'CG13 - शाळेच्या वर्गासारख्या औपचारिक अध्ययन वातावरणात सक्रिय सहभागासाठी अध्ययनाच्या सवयी विकसित करणे'
+        ]
+      }
+    ];
+
+    const ABILITIES = [
+      { key: 'awareness', label: 'जागरूकता' },
+      { key: 'sensitivity', label: 'संवेदनशीलता' },
+      { key: 'creativity', label: 'सर्जनशीलता' }
+    ];
+
+    const LEVELS = [
+      { key: 'beginner', label: 'प्रारंभिक' },
+      { key: 'proficient', label: 'प्रवीण' },
+      { key: 'advanced', label: 'प्रगत' }
+    ];
+
+    /* ================= PART B: NCF-FS 2022 MARATHI SELECTION BANKS ================= */
+    const DOMAIN_BANK = {
+      0: [
+        {
+          cg: 'CG1',
+          competencies: [
+            'C-1.1: स्वच्छता व वैयक्तिक आरोग्याच्या चांगल्या सवयी पाळणे',
+            'C-1.2: पौष्टिक व संतुलित आहाराचे महत्त्व समजून घेणे',
+            'C-1.3: दैनंदिन जीवनातील सुरक्षितता व धोक्यांबद्दल जागरूक राहणे',
+            'C-1.4: सुरक्षित व असुरक्षित स्पर्श ओळखणे आणि मदत मागणे'
+          ],
+          outcomes: [
+            'जेवणापूर्वी व शौचालयानंतर साबणाने हात स्वच्छ धुतो/धुते',
+            'स्वच्छ कपडे घालतो/घालते व नखे, केस स्वच्छ ठेवतो/ठेवते',
+            'शाळेत व घरी कचरा नेहमी कचरापेटीतच टाकतो/टाकते',
+            'रस्ता ओलांडताना व खेळताना सुरक्षिततेचे नियम पाळतो/पाळते'
+          ],
+          activities: [
+            'हात धुण्याची योग्य पद्धत प्रात्यक्षिक (६ टप्पे)',
+            'आरोग्यदायी डबा व स्वच्छता तपासणी उपक्रम',
+            'परिसर व वर्ग स्वच्छता मोहीम',
+            'सुरक्षित व असुरक्षित परिस्थिती चित्र चर्चा'
+          ]
+        },
+        {
+          cg: 'CG2',
+          competencies: [
+            'C-2.1: रंग, आकार, पोत व आवाज यांतील फरक ओळखणे',
+            'C-2.2: पंचेंद्रियांच्या साहाय्याने वस्तू व परिसर अनुभवणे',
+            'C-2.3: चव, वास व स्पर्श यांच्या आधारे वर्गीकरण करणे'
+          ],
+          outcomes: [
+            'विविध रंग, आकार व पोत अचूक ओळखतो/ओळखते',
+            'आवाजावरून पक्षी, प्राणी किंवा वाद्य ओळखतो/ओळखते',
+            'डोळे बंद करून स्पर्शाने किंवा वासाने वस्तू ओळखतो/ओळखते'
+          ],
+          activities: [
+            'जादूची पिशवी (स्पर्शाने वस्तू ओळखणे)',
+            'आवाज ओळखा व वास/चव चाचणी खेळ',
+            'निसर्ग फेरी व रंग-आकार शोध उपक्रम'
+          ]
+        },
+        {
+          cg: 'CG3',
+          competencies: [
+            'C-3.1: धावणे, उड्या मारणे, तोल सांभाळणे या स्थूल स्नायू कौशल्यांचा विकास',
+            'C-3.2: पकडणे, फेकणे, लाथ मारणे या समन्वय कौशल्यांचा विकास',
+            'C-3.3: कागद कापणे, मणी ओवणे, चित्र रंगवणे या सूक्ष्म स्नायू कौशल्यांचा विकास',
+            'C-3.4: योगासने व श्वसन व्यायामात सहभाग घेणे'
+          ],
+          outcomes: [
+            'एका रेषेवर तोल सांभाळून चालतो/चालते व लंगडी खेळतो/खेळते',
+            'चेंडू अचूक फेकतो/फेकते व झेलतो/झेलते',
+            'मणी ओवणे, चिकटकाम व पेन्सिल पकड नीटनेटके करतो/करते',
+            'सोपी योगासने व प्राणायाम उत्साहाने करतो/करते'
+          ],
+          activities: [
+            'मैदानी खेळ: लंगडी, खो-खो, चेंडू झेलणे व धावण्याची शर्यत',
+            'मातीकाम, कागद घडीकाम व मणी ओवणे',
+            'सकाळची कवायत व बाल-योगासने'
+          ]
+        }
+      ],
+      1: [
+        {
+          cg: 'CG4',
+          competencies: [
+            'C-4.1: स्वतःच्या व इतरांच्या भावना ओळखणे आणि योग्य प्रकारे व्यक्त करणे',
+            'C-4.2: राग, भीती, आनंद या भावनांवर नियंत्रण ठेवणे',
+            'C-4.3: समूहात नियम पाळणे, पाळीची वाट पाहणे व सहकार्य करणे',
+            'C-4.4: विविधतेचा आदर करणे व सर्वांशी मैत्रीपूर्ण वागणे'
+          ],
+          outcomes: [
+            'आनंद, दुःख, राग या भावना शब्दांत योग्य प्रकारे व्यक्त करतो/करते',
+            'खेळताना स्वतःच्या पाळीची शांतपणे वाट पाहतो/पाहते',
+            'वर्गमित्रांशी वस्तू वाटून घेतो/घेते व गरजेवेळी मदत करतो/करते',
+            'वडीलधाऱ्यांशी व मित्रांशी नम्र भाषेत बोलतो/बोलते'
+          ],
+          activities: [
+            'भावना ओळखा (चेहऱ्याचे हावभाव कार्ड खेळ)',
+            'गट खेळ व सहकार्य कृती (एकमेकांना मदत)',
+            'गोष्टीतून नैतिक मूल्ये व संवेदनशीलता चर्चा'
+          ]
+        },
+        {
+          cg: 'CG5',
+          competencies: [
+            'C-5.1: शाळा व घरातील लहान कामांमध्ये आनंदाने सहभागी होणे',
+            'C-5.2: श्रमप्रतिष्ठा व सेवाभावाचा आदर करणे',
+            'C-5.3: स्वतःच्या वस्तूंची जबाबदारी घेणे व व्यवस्थित ठेवणे'
+          ],
+          outcomes: [
+            'दप्तर, वह्या व खेळणी जागेवर नीट ठेवतो/ठेवते',
+            'वर्ग सजावट व फळा पुसण्याच्या कामात पुढाकार घेतो/घेते',
+            'घरातील व शाळेतील कामांना आनंदाने हातभार लावतो/लावते'
+          ],
+          activities: [
+            'माझा वर्ग माझा अभिमान — वर्ग मांडणी उपक्रम',
+            'शालेय पोषण आहार वाटप व स्वच्छता सहभाग',
+            'सेवा दिवस: सहकाऱ्यांना व लहान मुलांना मदत'
+          ]
+        },
+        {
+          cg: 'CG6',
+          competencies: [
+            'C-6.1: झाडे, प्राणी, पक्षी व पाणी यांच्याबद्दल प्रेम व काळजी दाखवणे',
+            'C-6.2: पाणी व वीज बचतीच्या सवयी पाळणे',
+            'C-6.3: पर्यावरण स्वच्छ ठेवण्यासाठी कृती करणे'
+          ],
+          outcomes: [
+            'शाळेतील झाडांना नियमित पाणी घालतो/घालते',
+            'पाण्याचा नळ वापरून झाल्यावर न विसरता बंद करतो/करते',
+            'प्राणी व पक्ष्यांना इजा न करता त्यांची काळजी घेतो/घेते'
+          ],
+          activities: [
+            'वृक्षारोपण व झाडांची निगा राखणे',
+            'पक्ष्यांसाठी पाण्याचे भांडे ठेवणे',
+            'पाणी बचत व प्लास्टिकमुक्त शाळा उपक्रम'
+          ]
+        }
+      ],
+      2: [
+        {
+          cg: 'CG7',
+          competencies: [
+            'C-7.1: वस्तूंचे रंग, आकार, उपयोग यानुसार वर्गीकरण व क्रमवारी लावणे',
+            'C-7.2: आकृतीबंध (Pattern) ओळखणे व पुढे वाढवणे',
+            'C-7.3: निरीक्षण करून कारण-परिणाम संबंध शोधणे व प्रश्न विचारणे'
+          ],
+          outcomes: [
+            'वस्तूंचे आकार, रंग व वजनानुसार अचूक वर्गीकरण करतो/करते',
+            'सोपे आकृतीबंध (Pattern) ओळखून पुढील क्रम पूर्ण करतो/करते',
+            'दैनंदिन घडामोडींबद्दल \'का?\' व \'कसे?\' असे प्रश्न विचारतो/विचारते'
+          ],
+          activities: [
+            'दगड, पाने, बिया यांचे वर्गीकरण व क्रमवारी',
+            'कोडी सोडवणे (Puzzle) व आकृतीबंध पूर्ण करणे',
+            'पाण्यात बुडणाऱ्या व तरंगणाऱ्या वस्तूंचा प्रयोग'
+          ]
+        },
+        {
+          cg: 'CG8',
+          competencies: [
+            'C-8.1: वस्तू मोजणे व संख्या-प्रमाण संबंध (१ ते ९९/९९९) समजणे',
+            'C-8.2: बेरीज व वजाबाकी दैनंदिन व्यवहारात वापरणे',
+            'C-8.3: भौमितिक आकार (वर्तुळ, त्रिकोण, चौकोन) ओळखणे',
+            'C-8.4: लांबी, वजन, धारकता, वेळ व नाणी-नोटा यांचा अंदाज व मापन करणे'
+          ],
+          outcomes: [
+            'मूर्त वस्तूंच्या साहाय्याने अचूक मोजणी व संख्यावाचन करतो/करते',
+            'शाब्दिक उदाहरणातील बेरीज व वजाबाकी अचूक सोडवतो/सोडवते',
+            'परिसरातील वस्तूंमधील भौमितिक आकार ओळखतो/ओळखते',
+            'नाणी-नोटा ओळखून बाजारातील सोपा हिशोब करतो/करते'
+          ],
+          activities: [
+            'काड्या, मणी व गट्ट्यांच्या साहाय्याने स्थानिक किंमत खेळ',
+            'आभासी बाजार / दुकान मांडणी (नाणी-नोटा व्यवहार)',
+            'आकार शोध खेळ व वित-पाऊल मोजमाप उपक्रम'
+          ]
+        }
+      ],
+      3: [
+        {
+          cg: 'CG9',
+          competencies: [
+            'C-9.1: लक्षपूर्वक ऐकणे व सांगितलेल्या सूचनांचे पालन करणे',
+            'C-9.2: स्वतःचे अनुभव, गोष्टी व विचार स्पष्टपणे बोलून दाखवणे',
+            'C-9.3: संवादात योग्य शब्दसंग्रह व वाक्यांचा वापर करणे',
+            'C-9.4: कविता, बडबडगीते व गोष्टी हावभावांसह सादर करणे'
+          ],
+          outcomes: [
+            'शिक्षकांच्या व मित्रांच्या गोष्टी लक्षपूर्वक ऐकून प्रश्नांची उत्तरे देतो/देते',
+            'चित्राचे वर्णन स्वतःच्या शब्दांत स्पष्टपणे करतो/करते',
+            'कविता व बडबडगीते तालासुरात व हावभावांसह म्हणतो/म्हणते'
+          ],
+          activities: [
+            'चित्रवाचन व गोष्ट पूर्ण करणे उपक्रम',
+            'कविता गायन व गट संवाद (माझा आवडता प्राणी/सण)',
+            'ऐका आणि करा — सूचना पालन खेळ'
+          ]
+        },
+        {
+          cg: 'CG10',
+          competencies: [
+            'C-10.1: मराठी मुळाक्षरे, स्वरचिन्हे व जोडाक्षरे ओळखणे',
+            'C-10.2: शब्द, वाक्ये व लहान उतारे अर्थपूर्ण व ओघवते वाचणे',
+            'C-10.3: वाचलेल्या मजकुराचे आकलन करून उत्तर देणे',
+            'C-10.4: सुवाच्य अक्षरात शब्द व स्वतःची छोटी वाक्ये लिहिणे'
+          ],
+          outcomes: [
+            'मुळाक्षरे व बाराखडीच्या साहाय्याने नवीन शब्द अचूक वाचतो/वाचते',
+            'लहान गोष्ट समजपूर्वक वाचून स्वतःच्या शब्दांत सांगतो/सांगते',
+            'श्रुतलेखन व चित्रावरून ३–५ अर्थपूर्ण वाक्ये अचूक लिहितो/लिहिते'
+          ],
+          activities: [
+            'अक्षर कार्ड व शब्दपट्ट्या जोडून शब्द तयार करणे',
+            'वाचन कोपरा — बालसाहित्य व गोष्टींची पुस्तके वाचन',
+            'श्रुतलेखन व चित्र पाहून वाक्य लेखन'
+          ]
+        },
+        {
+          cg: 'CG11',
+          competencies: [
+            'C-11.1: इंग्रजीतील परिचित शब्द, सूचना व बडबडगीते समजून घेणे',
+            'C-11.2: इंग्रजी मुळाक्षरे (A–Z) व सोपे ३-अक्षरी शब्द वाचणे व लिहिणे',
+            'C-11.3: दैनंदिन संवादात सोप्या इंग्रजी वाक्यांचा वापर करणे'
+          ],
+          outcomes: [
+            'इंग्रजीतील सोप्या सूचना (Stand up, Sit down, Open book) पाळतो/पाळते',
+            'A ते Z अक्षरे व चित्रावरून सोपे इंग्रजी शब्द ओळखतो/ओळखते',
+            'स्वतःची ओळख (My name is...) सोप्या इंग्रजीत सांगतो/सांगते'
+          ],
+          activities: [
+            'English Rhymes & Action Songs',
+            'Picture-Word Flashcards & Phonics खेळ',
+            'सोपे इंग्रजी संवाद (Greetings & Classroom Words)'
+          ]
+        }
+      ],
+      4: [
+        {
+          cg: 'CG12',
+          competencies: [
+            'C-12.1: चित्रकला, रंगकाम, चिकटकाम व मातीकामाद्वारे कल्पकता व्यक्त करणे',
+            'C-12.2: संगीत, गायन, ताल व लोकनृत्यात आनंदाने सहभागी होणे',
+            'C-12.3: नाट्यीकरण व भूमिका अभिनयाद्वारे भावना व्यक्त करणे',
+            'C-12.4: स्थानिक कला, सण-उत्सव व सांस्कृतिक वारशाचा आदर करणे'
+          ],
+          outcomes: [
+            'विविध रंगांचा व नैसर्गिक साहित्याचा वापर करून आकर्षक चित्र काढतो/काढते',
+            'समूहगीत व नृत्यात तालासुरात सहभाग घेतो/घेते',
+            'गोष्टीतील पात्रांचा अभिनय आत्मविश्वासाने सादर करतो/करते',
+            'परिसरातील सण, लोककला व हस्तकलेबद्दल आवड दाखवतो/दाखवते'
+          ],
+          activities: [
+            'मुक्त चित्रकला, ठसेकाम (पाने/भाज्या) व मातीकाम',
+            'समूहगीत, लोकनृत्य व बालनाट्य सादरीकरण',
+            'सण-उत्सव सजावट (आकाशकंदील, रांगोळी, तोरण)'
+          ]
+        }
+      ],
+      5: [
+        {
+          cg: 'CG13',
+          competencies: [
+            'C-13.1: वर्गातील उपक्रमांवर लक्ष केंद्रित करणे व कार्य पूर्ण करणे',
+            'C-13.2: जिज्ञासू वृत्तीने प्रश्न विचारणे व नवे शिकण्याची आवड दाखवणे',
+            'C-13.3: चुकांमधून शिकणे व पुन्हा प्रयत्न करण्याची चिकाटी दाखवणे',
+            'C-13.4: वर्गनियम पाळणे व स्वतःच्या अभ्यासाची जबाबदारी घेणे'
+          ],
+          outcomes: [
+            'दिलेले काम एकाग्रतेने व वेळेवर पूर्ण करतो/करते',
+            'न समजलेली गोष्ट निसंकोचपणे शिक्षकांना विचारतो/विचारते',
+            'अडचण आल्यास न डगमगता पुन्हा प्रयत्न करतो/करते',
+            'दप्तर, वह्या व स्वाध्याय नियमित व नीटनेटके ठेवतो/ठेवते'
+          ],
+          activities: [
+            'माझा अभ्यास — वेळापत्रक व स्वतःची तयारी उपक्रम',
+            'प्रश्नमंजूषा व शोध कार्य (जिज्ञासा कोपरा)',
+            'गट प्रकल्प पूर्ण करणे व स्वाध्याय तपासणी'
+          ]
+        }
+      ]
+    };
+
+    const RUBRIC_BANK = {
+      0: {
+        awareness: {
+          beginner: ['सूचना दिल्यावर स्वच्छता व सुरक्षिततेचे नियम लक्षात ठेवतो/ठेवते.', 'मदतीने शारीरिक हालचाली व इंद्रियांचे उपयोग ओळखतो/ओळखते.', 'आरोग्यदायी सवयींची प्राथमिक ओळख आहे.'],
+          proficient: ['स्वतःहून स्वच्छता, पौष्टिक आहार व सुरक्षिततेच्या सवयी पाळतो/पाळते.', 'रंग, आकार, आवाज व स्पर्श यातील फरक अचूक ओळखतो/ओळखते.', 'खेळ व व्यायामातील नियम समजून योग्य कृती करतो/करते.'],
+          advanced: ['स्वतः आरोग्य व सुरक्षिततेचे नियम पाळून इतरांनाही प्रेरित करतो/करते.', 'सर्व पंचेंद्रियांचा सूक्ष्म वापर करून परिसराचे सखोल निरीक्षण करतो/करते.', 'खेळ व योगासनांमध्ये उत्कृष्ट शारीरिक समन्वय व जागरूकता दाखवतो/दाखवते.']
+        },
+        sensitivity: {
+          beginner: ['खेळताना स्वतःच्या सुरक्षिततेची प्राथमिक काळजी घेतो/घेते.', 'मार्गदर्शनाने इतरांना इजा न करता खेळण्याचा प्रयत्न करतो/करते.', 'स्वच्छतेबाबत सांगितल्यावर प्रतिसाद देतो/देते.'],
+          proficient: ['खेळताना स्वतःची व वर्गमित्रांमधील सर्वांची सुरक्षितता जपतो/जपते.', 'दिव्यांग किंवा लहान मुलांना खेळात सामावून घेतो/घेते.', 'वर्ग व शाळेचा परिसर स्वच्छ ठेवण्याबाबत संवेदनशील आहे.'],
+          advanced: ['इतरांना दुखापत होऊ नये म्हणून नेहमी दक्ष व मदतीस तत्पर असतो/असते.', 'स्वच्छता व आरोग्याबाबत गटात पुढाकार घेऊन आदर्श निर्माण करतो/करते.', 'सर्वांना समान संधी देत संवेदनशीलतेने खेळ व उपक्रम पार पाडतो/पाडते.']
+        },
+        creativity: {
+          beginner: ['पाहून सोप्या शारीरिक हालचाली व मातीकाम करतो/करते.', 'दिलेल्या नमुन्यानुसार कागद घडीकाम व खेळात भाग घेतो/घेते.', 'मार्गदर्शनाने नव्या खेळाची कृती करतो/करते.'],
+          proficient: ['मातीकाम, कागदकाम व खेळांमध्ये स्वतःच्या कल्पना वापरतो/वापरते.', 'उपलब्ध साहित्यातून मजेशीर व नवीन हालचाली तयार करतो/करते.', 'योगासने व लयबद्ध कवायतीत उत्साहाने नवीनता आणतो/आणते.'],
+          advanced: ['नवीन मैदानी खेळ व नियम स्वतः कल्पकतेने तयार करतो/करते.', 'सूक्ष्म स्नायू कौशल्यातून अतिशय आकर्षक व नाविन्यपूर्ण वस्तू बनवतो/बनवते.', 'शारीरिक हालचालींतून कथा व भाव उत्कृष्टपणे सादर करतो/करते.']
+        }
+      },
+      1: {
+        awareness: {
+          beginner: ['आनंद व राग या मूलभूत भावना मदतीने ओळखतो/ओळखते.', 'सूचना दिल्यावर वर्गातील सामाजिक नियम पाळतो/पाळते.', 'सभोवतालच्या झाडे व प्राण्यांची प्राथमिक ओळख आहे.'],
+          proficient: ['स्वतःच्या व इतरांच्या भावना अचूक ओळखून योग्य प्रतिसाद देतो/देते.', 'समूहातील नियम, पाळीची वाट पाहणे व सहकार्य नियमित पाळतो/पाळते.', 'पर्यावरण रक्षण व पाणी बचतीचे महत्त्व जाणून कृती करतो/करते.'],
+          advanced: ['कठीण प्रसंगातही स्वतःच्या भावनांवर उत्कृष्ट नियंत्रण ठेवतो/ठेवते.', 'सामाजिक मूल्ये, सेवाभाव व नैतिक वर्तनाचा आदर्श दाखवतो/दाखवते.', 'पर्यावरण संवर्धनासाठी इतरांमध्ये जागरूकता निर्माण करतो/करते.']
+        },
+        sensitivity: {
+          beginner: ['मित्र दुःखी असल्यास शिक्षकांच्या मदतीने त्याची चौकशी करतो/करते.', 'सांगितल्यावर स्वतःच्या वस्तू मित्रांशी वाटून घेतो/घेते.', 'प्राणी व वनस्पतींना त्रास देऊ नये हे हळूहळू समजत आहे.'],
+          proficient: ['मित्रांच्या भावना समजून घेतो/घेते व गरजेवेळी स्वतःहून मदत करतो/करते.', 'वडीलधाऱ्यांशी नम्रपणे वागतो/वागते व विविधतेचा आदर करतो/करते.', 'झाडे, पक्षी व प्राण्यांची काळजी आपुलकीने घेतो/घेते.'],
+          advanced: ['कोणाशीही भेदभाव न करता सर्वांशी अतिशय आपुलकीने व संवेदनशीलतेने वागतो/वागते.', 'शाळा व परिसरातील सेवाकार्यात स्वतःहून पुढाकार घेतो/घेते.', 'निसर्ग व प्राण्यांप्रती खोल प्रेम व संरक्षणाची भावना दाखवतो/दाखवते.']
+        },
+        creativity: {
+          beginner: ['सांगितलेल्या पद्धतीने गट उपक्रमात व वर्ग सजावटीत सहभागी होतो/होते.', 'दिलेल्या कामात मदतीने लहान मदत करतो/करते.', 'साध्या मार्गाने मित्राशी मैत्री व संवाद साधतो/साधते.'],
+          proficient: ['गटातील वाद शांतपणे सोडवण्यासाठी योग्य मार्ग सुचवतो/सुचवते.', 'वर्ग स्वच्छता व सेवा उपक्रमांसाठी कल्पक कल्पना मांडतो/मांडते.', 'पर्यावरण रक्षणासाठी आकर्षक पोस्टर किंवा कृती तयार करतो/करते.'],
+          advanced: ['सहकार्य व सेवाभावाचे नाविन्यपूर्ण उपक्रम स्वतः पुढाकाराने राबवतो/राबवते.', 'भावनिक प्रसंगांमध्ये अतिशय समंजस व सर्जनशील तोडगा काढतो/काढते.', 'पर्यावरणपूरक वस्तू तयार करून इतरांना प्रेरित करतो/करते.']
+        }
+      },
+      2: {
+        awareness: {
+          beginner: ['मदतीने वस्तूंचे रंग व आकारानुसार वर्गीकरण करतो/करते.', 'मूर्त वस्तूंच्या साहाय्याने लहान संख्या मोजतो/मोजते.', 'सोपे आकार व आकृतीबंध ओळखण्याचा प्रयत्न करतो/करते.'],
+          proficient: ['संख्या, आकार, आकृतीबंध व मापनाच्या संकल्पना अचूक समजतो/समजते.', 'बेरीज व वजाबाकीच्या क्रिया दैनंदिन व्यवहारात अचूक वापरतो/वापरते.', 'निरीक्षणातून कारण-परिणाम संबंध योग्य प्रकारे स्पष्ट करतो/करते.'],
+          advanced: ['जटिल कोडी, आकृतीबंध व गणितीय समस्या जलद व अचूक सोडवतो/सोडवते.', 'तार्किक विचार करून स्वतःचे निष्कर्ष आत्मविश्वासाने मांडतो/मांडते.', 'नाणी-नोटा, वेळ व मापन व्यवहारात अत्यंत कुशलतेने वापरतो/वापरते.']
+        },
+        sensitivity: {
+          beginner: ['निरीक्षण करताना सूचनेनुसार लक्ष देण्याचा प्रयत्न करतो/करते.', 'प्रयोगातील वस्तू हाताळताना प्राथमिक काळजी घेतो/घेते.', 'मित्रांनी सांगितलेली पद्धत ऐकून घेतो/घेते.'],
+          proficient: ['परिसरातील लहान बदल व नमुन्यांचे बारकाईने निरीक्षण करतो/करते.', 'गणिताचे साहित्य व प्रयोग साहित्य काळजीपूर्वक हाताळतो/हाताळते.', 'इतरांच्या विचारपद्धतीचा आदर करून गटात चर्चा करतो/करते.'],
+          advanced: ['सूक्ष्म निरीक्षणातून इतरांच्या लक्षात न येणारे तपशील अचूक शोधतो/शोधते.', 'चूक झाल्यास शांतपणे तपासून अचूक उत्तरापर्यंत पोहोचतो/पोहोचते.', 'गटातील मागे पडणाऱ्या मित्रांना गणितीय संकल्पना समजावून सांगतो/सांगते.']
+        },
+        creativity: {
+          beginner: ['दिलेल्या नमुन्यानुसार आकृतीबंध व आकार मांडतो/मांडते.', 'शिक्षकांच्या मदतीने सोपे कोडे सोडवतो/सोडवते.', 'ठराविक एकाच पद्धतीने उदाहरण सोडवतो/सोडवते.'],
+          proficient: ['विविध आकारांपासून नवीन रचना व आकृतीबंध स्वतः तयार करतो/करते.', 'समस्या सोडवण्यासाठी एकापेक्षा अधिक मार्ग वापरतो/वापरते.', 'जिज्ञासेने नवीन प्रश्न व सोपे प्रयोग सुचवतो/सुचवते.'],
+          advanced: ['स्वतःची नवीन गणितीय कोडी व शाब्दिक उदाहरणे कल्पकतेने तयार करतो/करते.', 'उपलब्ध वस्तूंमधून नाविन्यपूर्ण वैज्ञानिक व गणितीय प्रतिकृती बनवतो/बनवते.', 'अनेक पर्यायी व जलद पद्धतींनी समस्या सोडवण्याची चमक दाखवतो/दाखवते.']
+        }
+      },
+      3: {
+        awareness: {
+          beginner: ['परिचित शब्द व चित्रावरून अर्थ समजून घेण्याचा प्रयत्न करतो/करते.', 'मदतीने मुळाक्षरे व सोपे शब्द ओळखतो/ओळखते.', 'साध्या सूचना ऐकून त्यानुसार कृती करतो/करते.'],
+          proficient: ['मराठी उतारे अर्थपूर्ण व ओघवते वाचतो/वाचते आणि प्रश्नांची उत्तरे देतो/देते.', 'शुद्ध व सुवाच्य अक्षरात स्वतःची वाक्ये अचूक लिहितो/लिहिते.', 'इंग्रजीतील परिचित शब्द, अक्षरे व सोप्या सूचना अचूक समजतो/समजते.'],
+          advanced: ['विविध गोष्टी व बालसाहित्य स्वतःहून समजपूर्वक व प्रभावीपणे वाचतो/वाचते.', 'दोन्ही भाषांमध्ये स्पष्ट, अचूक व समृद्ध शब्दसंग्रहासह संवाद साधतो/साधते.', 'वाचलेल्या मजकुराचा सारांश व त्यावरील विचार स्वतःच्या शब्दांत मांडतो/मांडते.']
+        },
+        sensitivity: {
+          beginner: ['इतर बोलत असताना लक्ष देण्याचा प्रयत्न करतो/करते.', 'गोष्टीतील मुख्य पात्राची भावना मदतीने ओळखतो/ओळखते.', 'नम्र शब्दांचा वापर सूचनेनुसार करतो/करते.'],
+          proficient: ['इतरांचे म्हणणे शांतपणे व लक्षपूर्वक ऐकून योग्य प्रतिसाद देतो/देते.', 'गोष्टी व कवितांमधील भावभावना योग्य आरोह-अवरोहासह व्यक्त करतो/करते.', 'संवादात नम्र व आदरयुक्त भाषेचा वापर करतो/करते.'],
+          advanced: ['श्रोत्यांच्या प्रतिसादानुसार संवादाची शैली अत्यंत संवेदनशीलतेने जुळवतो/जुळवते.', 'गोष्टीतील विविध पात्रांच्या भावना सखोलपणे समजून त्यावर भाष्य करतो/करते.', 'वाचन कोपऱ्यातील पुस्तकांची अत्यंत काळजी घेतो/घेते व इतरांना वाचनास प्रवृत्त करतो/करते.']
+        },
+        creativity: {
+          beginner: ['चित्रातील वस्तूंची नावे सांगून १–२ सोपी वाक्ये तयार करतो/करते.', 'पाहून कविता व बडबडगीते हावभावांसह म्हणतो/म्हणते.', 'मदतीने अपूर्ण गोष्ट पूर्ण करण्याचा प्रयत्न करतो/करते.'],
+          proficient: ['चित्रावरून स्वतःची छोटी गोष्ट किंवा परिच्छेद कल्पकतेने लिहितो/लिहिते.', 'संवादात नवीन शब्द, म्हणी व आकर्षक वर्णने वापरतो/वापरते.', 'कविता व संवादाचे स्वतःच्या शैलीत प्रभावी सादरीकरण करतो/करते.'],
+          advanced: ['स्वतःच्या कल्पनाशक्तीने नवीन गोष्टी, कविता व संवाद रचतो/रचते.', 'कथाकथन व अभिनयात उत्स्फूर्त व अत्यंत आकर्षक अभिव्यक्ती दाखवतो/दाखवते.', 'दोन्ही भाषांमध्ये सर्जनशील लेखन व शब्दखेळ तयार करतो/करते.']
+        }
+      },
+      4: {
+        awareness: {
+          beginner: ['प्राथमिक रंग, सोपे आकार व तालाची ओळख आहे.', 'शिक्षकांच्या मदतीने चित्र, गाणे किंवा नृत्यात सहभागी होतो/होते.', 'परिसरातील प्रमुख सण व कलांची प्राथमिक माहिती आहे.'],
+          proficient: ['विविध रंगसंगती, ताल, सूर व अभिनयातील बारकावे अचूक समजतो/समजते.', 'चित्रकला, हस्तकला व संगीत उपक्रमात आत्मविश्वासाने सहभागी होतो/होते.', 'स्थानिक लोककला, सण-उत्सव व सांस्कृतिक वैविध्याची चांगली जाण आहे.'],
+          advanced: ['दृश्य व सादरीकरण कलांमधील सौंदर्यतत्त्वे उत्कृष्टपणे जाणतो/जाणते.', 'गायन, नृत्य, नाट्य व चित्रकलेत अत्यंत प्रगल्भ सादरीकरण करतो/करते.', 'विविध सांस्कृतिक परंपरा व स्थानिक कलांचा सखोल अभ्यास व आदर करतो/करते.']
+        },
+        sensitivity: {
+          beginner: ['कलेचे साहित्य (रंग, कागद) सूचनेनुसार व्यवस्थित वापरतो/वापरते.', 'मित्रांच्या कलाकृती पाहून आनंद व्यक्त करतो/करते.', 'सण-उत्सवाच्या उपक्रमात आनंदाने सामील होतो/होते.'],
+          proficient: ['स्वतःच्या व इतरांच्या कलाकृतींचे कौतुक करतो/करते.', 'निसर्गातील सौंदर्य (फुले, पक्षी, रंग) बारकाईने अनुभवून कलेत उतरवतो/उतरवते.', 'कलेद्वारे स्वतःच्या भावना सुंदर व सकारात्मक रीतीने व्यक्त करतो/करते.'],
+          advanced: ['कलेच्या माध्यमातून संवेदनशील सामाजिक व पर्यावरणीय संदेश प्रभावीपणे मांडतो/मांडते.', 'समूह सादरीकरणात सर्व सहकाऱ्यांना सोबत घेऊन उत्कृष्ट ताळमेळ साधतो/साधते.', 'साहित्याचा अपव्यय टाळून अत्यंत नीटनेटकेपणाने कलाकृती पूर्ण करतो/करते.']
+        },
+        creativity: {
+          beginner: ['दिलेला नमुना पाहून चित्र काढतो/काढते व रंगवतो/रंगवते.', 'शिकवलेल्या कृतीनुसार कागदकाम किंवा नृत्य करतो/करते.', 'मदतीने रंग व साहित्याची निवड करतो/करते.'],
+          proficient: ['स्वतःच्या कल्पनेने आकर्षक चित्रे, ठसेकाम व मातीच्या वस्तू बनवतो/बनवते.', 'गाणे, नृत्य व नाट्यीकरणात स्वतःचे हावभाव व कल्पना जोडतो/जोडते.', 'टाकाऊ व नैसर्गिक वस्तूंपासून सुंदर सजावटीच्या वस्तू बनवतो/बनवते.'],
+          advanced: ['अत्यंत मौलिक, नाविन्यपूर्ण व लक्षवेधी कलाकृती स्वतः तयार करतो/करते.', 'नाट्य, नृत्य व संगीताचे स्वतः कल्पकतेने संयोजन व सादरीकरण करतो/करते.', 'रंग, आकार व माध्यमांचे अनोखे प्रयोग करून इतरांना प्रेरणा देतो/देते.']
+        }
+      },
+      5: {
+        awareness: {
+          beginner: ['वर्गातील दैनंदिन वेळापत्रक व नियम मदतीने पाळतो/पाळते.', 'सांगितल्यावर अभ्यास साहित्य काढून तयार ठेवतो/ठेवते.', 'दिलेले छोटे काम सूचनेनुसार करण्याचा प्रयत्न करतो/करते.'],
+          proficient: ['वर्गनियम, वेळेचे भान व स्वतःच्या अभ्यासाची जबाबदारी नियमित पाळतो/पाळते.', 'कोणत्या कामासाठी कोणते साहित्य लागते याची स्पष्ट जाण आहे.', 'न समजलेली संकल्पना ओळखून शिक्षकांना वेळेवर विचारतो/विचारते.'],
+          advanced: ['स्वतःच्या अध्ययनाचे उत्तम नियोजन करून सर्व कामे वेळेआधी पूर्ण करतो/करते.', 'स्वतःची प्रगती व सुधारणेची क्षेत्रे अचूक ओळखतो/ओळखते.', 'अध्ययनाची विविध साधने (पुस्तके, तक्ते, प्रयोग) प्रभावीपणे वापरतो/वापरते.']
+        },
+        sensitivity: {
+          beginner: ['वर्गात शांतता राखण्यासाठी सूचनेनुसार प्रतिसाद देतो/देते.', 'अडचण आल्यास मदतीने पुन्हा प्रयत्न करतो/करते.', 'वह्या व पुस्तके जपून वापरण्याचा प्रयत्न करतो/करते.'],
+          proficient: ['वर्गात एकाग्रतेने काम करतो/करते व इतरांच्या अभ्यासात व्यत्यय आणत नाही.', 'चूक झाल्यास न निराश होता चिकाटीने सुधारणा करतो/करते.', 'स्वतःचे व शाळेचे शैक्षणिक साहित्य अतिशय काळजीपूर्वक जतन करतो/करते.'],
+          advanced: ['अभ्यासात मागे असलेल्या मित्रांना संयमाने व आपुलकीने मदत करतो/करते.', 'सकारात्मक दृष्टिकोन ठेवून कठीण आव्हाने आनंदाने स्वीकारतो/स्वीकारते.', 'वर्गात आदर्श व प्रेरणादायी अध्ययन वातावरण निर्माण करण्यात मोलाचा वाटा उचलतो/उचलते.']
+        },
+        creativity: {
+          beginner: ['सांगितलेल्या एकाच पद्धतीने स्वाध्याय व उपक्रम पूर्ण करतो/करते.', 'मदतीने प्रश्नांची उत्तरे शोधण्याचा प्रयत्न करतो/करते.', 'नवीन उपक्रमात हळूहळू रस घेऊ लागला/लागली आहे.'],
+          proficient: ['नवीन विषय शिकण्यासाठी जिज्ञासेने प्रश्न विचारतो/विचारते व माहिती शोधतो/शोधते.', 'स्वाध्याय व प्रकल्प आकर्षक व नीटनेटके सादर करतो/करते.', 'अडचण आल्यास स्वतः वेगळा मार्ग शोधून काम पूर्ण करतो/करते.'],
+          advanced: ['स्वतःहून अतिरिक्त वाचन, प्रयोग व शोध उपक्रम राबवतो/राबवते.', 'अभ्यास मनोरंजक करण्यासाठी नवीन कल्पना व सादरीकरण पद्धती वापरतो/वापरते.', 'गट प्रकल्पाचे कल्पकतेने नेतृत्व करून उत्कृष्ट निकाल मिळवतो/मिळवते.']
+        }
+      }
+    };
+
+    const OBS_TEMPLATES = {
+      0: [
+        'विद्यार्थी वैयक्तिक स्वच्छता व आरोग्यदायी सवयी नियमित पाळतो/पाळते.',
+        'मैदानी खेळ व शारीरिक हालचालींमध्ये अत्यंत उत्साहाने सहभागी होतो/होते.',
+        'सूक्ष्म स्नायू कौशल्यांमध्ये (मातीकाम, पेन्सिल पकड) चांगली प्रगती दिसून येते.',
+        'योगासने व श्वसन व्यायामात उत्तम तोल व एकाग्रता दाखवतो/दाखवते.',
+        'खेळताना सुरक्षिततेचे नियम पाळतो/पाळते व मित्रांनाही मदत करतो/करते.'
+      ],
+      1: [
+        'विद्यार्थी वर्गमित्रांशी मिळूनमिसळून व सहकार्याने वागतो/वागते.',
+        'स्वतःच्या भावना योग्य शब्दांत व्यक्त करतो/करते व रागावर नियंत्रण ठेवतो/ठेवते.',
+        'शाळा स्वच्छता व सेवा उपक्रमांमध्ये स्वतःहून पुढाकार घेतो/घेते.',
+        'झाडे, प्राणी व पाणी बचतीबद्दल अत्यंत संवेदनशील वर्तन दाखवतो/दाखवते.',
+        'वडीलधाऱ्यांशी नम्रपणे बोलतो/बोलते व वर्गाचे नियम पाळतो/पाळते.'
+      ],
+      2: [
+        'विद्यार्थी वस्तूंचे वर्गीकरण, क्रमवारी व आकृतीबंध अचूक पूर्ण करतो/करते.',
+        'संख्याज्ञान, बेरीज व वजाबाकी दैनंदिन व्यवहारात सहजतेने वापरतो/वापरते.',
+        'निरीक्षणशक्ती चांगली असून जिज्ञासेने तार्किक प्रश्न विचारतो/विचारते.',
+        'भौमितिक आकार व मापनाच्या कृतींमध्ये सक्रिय सहभाग घेतो/घेते.',
+        'कोडी सोडवताना चिकाटी व कल्पक विचारसरणी दाखवतो/दाखवते.'
+      ],
+      3: [
+        'विद्यार्थी लक्षपूर्वक ऐकतो/ऐकते व स्वतःचे विचार स्पष्टपणे मांडतो/मांडते.',
+        'मराठी वाचन ओघवते व अर्थपूर्ण असून आकलन क्षमता उत्तम आहे.',
+        'अक्षर सुवाच्य असून श्रुतलेखन व वाक्यलेखनात उल्लेखनीय प्रगती आहे.',
+        'इंग्रजीतील सोपे शब्द, सूचना व बडबडगीते उत्साहाने सादर करतो/करते.',
+        'गोष्टी व कविता हावभावांसह सांगण्याची विशेष आवड आहे.'
+      ],
+      4: [
+        'विद्यार्थ्याला चित्रकला, रंगकाम व मातीकामाची विशेष आवड आहे.',
+        'समूहगीत, लोकनृत्य व बालनाट्य सादरीकरणात आत्मविश्वासाने सहभागी होतो/होते.',
+        'टाकाऊ व नैसर्गिक साहित्यातून आकर्षक हस्तकला वस्तू बनवतो/बनवते.',
+        'कलाकृती सादर करताना रंगसंगती व नीटनेटकेपणाची चांगली जाण दिसते.',
+        'स्थानिक सण-उत्सव व सांस्कृतिक उपक्रमांमध्ये आनंदाने भाग घेतो/घेते.'
+      ],
+      5: [
+        'विद्यार्थी वर्गात एकाग्रतेने काम करतो/करते व दिलेले कार्य वेळेवर पूर्ण करतो/करते.',
+        'जिज्ञासू वृत्तीने प्रश्न विचारतो/विचारते व नवे शिकण्याची आवड दाखवतो/दाखवते.',
+        'चूक झाल्यास न डगमगता पुन्हा प्रयत्न करण्याची सकारात्मक सवय आहे.',
+        'दप्तर, वह्या व स्वाध्याय नेहमी व्यवस्थित व नीटनेटके ठेवतो/ठेवते.',
+        'गटकार्यात जबाबदारीने सहभाग घेऊन सहकाऱ्यांना मदत करतो/करते.'
+      ]
+    };
+
+    const PARENT_TEMPLATES = [
+      'मुलगा/मुलगी घरी नियमित अभ्यास करतो/करते व शाळेत जाण्यास नेहमी उत्सुक असतो/असते.',
+      'घरातील लहान कामांमध्ये आनंदाने मदत करतो/करते व मोठ्यांचा आदर राखतो/राखते.',
+      'वाचन, चित्रकला व खेळांमध्ये विशेष आवड दाखवतो/दाखवते.',
+      'वैयक्तिक स्वच्छता व आरोग्यदायी सवयी घरीही नियमित पाळतो/पाळते.',
+      'शाळेतील उपक्रमांमुळे आत्मविश्वास व संवाद कौशल्यात खूप छान प्रगती झाली आहे.'
+    ];
+
+    const PAGE_META = [
+      { id: 0, title: 'मुखपृष्ठ (Cover)', short: '०. मुखपृष्ठ' },
+      { id: 1, title: 'पृष्ठ १: भाग-अ (१) सर्वसाधारण माहिती', short: '१. सर्वसाधारण माहिती' },
+      { id: 2, title: 'पृष्ठ २: भाग-अ (२) मी आणि माझा परिसर', short: '२. मी आणि माझा परिसर' },
+      { id: 3, title: 'पृष्ठ ३: क्षेत्र १ — शारीरिक विकास (आराखडा)', short: '३. क्षेत्र १: आराखडा' },
+      { id: 4, title: 'पृष्ठ ४: क्षेत्र १ — अभिप्राय व निरीक्षण', short: '४. क्षेत्र १: अभिप्राय' },
+      { id: 5, title: 'पृष्ठ ५: क्षेत्र २ — सामाजिक-भावनिक विकास', short: '५. क्षेत्र २: आराखडा' },
+      { id: 6, title: 'पृष्ठ ६: क्षेत्र २ — अभिप्राय व निरीक्षण', short: '६. क्षेत्र २: अभिप्राय' },
+      { id: 7, title: 'पृष्ठ ७: क्षेत्र ३ — बोधात्मक विकास', short: '७. क्षेत्र ३: आराखडा' },
+      { id: 8, title: 'पृष्ठ ८: क्षेत्र ३ — अभिप्राय व निरीक्षण', short: '८. क्षेत्र ३: अभिप्राय' },
+      { id: 9, title: 'पृष्ठ ९: क्षेत्र ४ — भाषा व साक्षरता विकास', short: '९. क्षेत्र ४: आराखडा' },
+      { id: 10, title: 'पृष्ठ १०: क्षेत्र ४ — अभिप्राय व निरीक्षण', short: '१०. क्षेत्र ४: अभिप्राय' },
+      { id: 11, title: 'पृष्ठ ११: क्षेत्र ५ — सौंदर्यात्मक विकास', short: '११. क्षेत्र ५: आराखडा' },
+      { id: 12, title: 'पृष्ठ १२: क्षेत्र ५ — अभिप्राय व निरीक्षण', short: '१२. क्षेत्र ५: अभिप्राय' },
+      { id: 13, title: 'पृष्ठ १३: क्षेत्र ५.१ — सकारात्मक अध्ययन सवयी', short: '१३. क्षेत्र ५.१: आराखडा' },
+      { id: 14, title: 'पृष्ठ १४: क्षेत्र ५.१ — अभिप्राय व निरीक्षण', short: '१४. क्षेत्र ५.१: अभिप्राय' },
+      { id: 15, title: 'पृष्ठ १५: भाग-क — शैक्षणिक वर्षाचा सारांश', short: '१५. भाग-क: सारांश' },
+      { id: 16, title: 'पृष्ठ १६: श्रेयांक — एकत्रित NCrF आराखडा व बा.वा. १', short: '१६. श्रेयांक: आराखडा व बा.वा. १' },
+      { id: 17, title: 'पृष्ठ १७: श्रेयांक — बालवाटिका २ व ३', short: '१७. श्रेयांक: बा.वा. २-३' },
+      { id: 18, title: 'पृष्ठ १८: पायाभूत स्तर श्रेयांक — इयत्ता १ ली व २ री', short: '१८. श्रेयांक: इ. १ ली व २ री' },
+      { id: 19, title: 'पृष्ठ १९: पूर्वतयारी स्तर श्रेयांक — इयत्ता ३ री व ४ थी', short: '१९. श्रेयांक: इ. ३ री व ४ थी' },
+      { id: 20, title: 'पृष्ठ २०: पूर्वतयारी स्तर श्रेयांक — इयत्ता ५ वी व संचित सारांश', short: '२०. श्रेयांक: इ. ५ वी व सारांश' },
+      { id: 21, title: 'पृष्ठ २१: प्रकाशन तपशील व मुख्य समिती (Core Team)', short: '२१. प्रकाशन व कोअर टीम' }
+    ];
+
+    /* ================= ALL 63 VERIFIED STUDENTS OF ZPPS MAHAGAON ================= */
+    const DEFAULT_63_STUDENTS = [
+      // इयत्ता १ ली (11)
+      { grade: 'Grade 1', rollNo: '1', studentName: 'त्रिशा सखाराम मस्के', gender: 'मुलगी', dob: '2020-02-03' },
+      { grade: 'Grade 1', rollNo: '2', studentName: 'शिवन्या कैलास जोगदंड', gender: 'मुलगी', dob: '2020-02-15' },
+      { grade: 'Grade 1', rollNo: '3', studentName: 'सायली नंदकिशोर जाधव', gender: 'मुलगी', dob: '2020-03-24' },
+      { grade: 'Grade 1', rollNo: '4', studentName: 'करुणा नागनाथ जोंधळे', gender: 'मुलगी', dob: '2020-04-11' },
+      { grade: 'Grade 1', rollNo: '5', studentName: 'नारायण ज्ञानेश्वर जाधव', gender: 'मुलगा', dob: '2020-06-24' },
+      { grade: 'Grade 1', rollNo: '6', studentName: 'श्रेयस दादाराव काळे', gender: 'मुलगा', dob: '2020-07-10' },
+      { grade: 'Grade 1', rollNo: '7', studentName: 'राखी मारुती जाधव', gender: 'मुलगी', dob: '2020-08-03' },
+      { grade: 'Grade 1', rollNo: '8', studentName: 'श्याम उद्धव जाधव', gender: 'मुलगा', dob: '2020-09-28' },
+      { grade: 'Grade 1', rollNo: '9', studentName: 'गौरव सुधाकर जाधव', gender: 'मुलगा', dob: '2020-10-21' },
+      { grade: 'Grade 1', rollNo: '10', studentName: 'रमेश ज्ञानेश्वर जाधव', gender: 'मुलगा', dob: '2020-11-12' },
+      { grade: 'Grade 1', rollNo: '11', studentName: 'ध्रुव संदीप जाधव', gender: 'मुलगा', dob: '2020-11-15' },
+
+      // इयत्ता २ री (10)
+      { grade: 'Grade 2', rollNo: '1', regNo: '547', studentName: 'जाधव शिवतेज जयश्री अविनाश', gender: 'मुलगा', dob: '2019-06-15', fatherName: 'अविनाश', motherName: 'जयश्री' },
+      { grade: 'Grade 2', rollNo: '2', regNo: '548', studentName: 'जाधव सोहन शालन संदिप', gender: 'मुलगा', dob: '2019-08-28', fatherName: 'संदिप', motherName: 'शालन' },
+      { grade: 'Grade 2', rollNo: '3', regNo: '549', studentName: 'जोगदंड ईश्वरी सीताबाई विलास', gender: 'मुलगी', dob: '2019-06-21', fatherName: 'विलास', motherName: 'सीताबाई' },
+      { grade: 'Grade 2', rollNo: '4', regNo: '550', studentName: 'काळे राम सिमा संजय', gender: 'मुलगा', dob: '2019-02-17', fatherName: 'संजय', motherName: 'सिमा' },
+      { grade: 'Grade 2', rollNo: '5', regNo: '551', studentName: 'काळे श्री सुनिता विजय', gender: 'मुलगा', dob: '2019-01-10', fatherName: 'विजय', motherName: 'सुनिता' },
+      { grade: 'Grade 2', rollNo: '6', regNo: '552', studentName: 'शिंदे सायली कान्होपात्रा बाजीराव', gender: 'मुलगी', dob: '2019-08-30', fatherName: 'बाजीराव', motherName: 'कान्होपात्रा' },
+      { grade: 'Grade 2', rollNo: '7', regNo: '553', studentName: 'जाधव पंडीत सिमा अंगद', gender: 'मुलगा', dob: '2019-11-02', fatherName: 'अंगद', motherName: 'सिमा' },
+      { grade: 'Grade 2', rollNo: '8', regNo: '554', studentName: 'जाधव मानुषी छाया गजानन', gender: 'मुलगी', dob: '2019-07-14', fatherName: 'गजानन', motherName: 'छाया' },
+      { grade: 'Grade 2', rollNo: '9', regNo: '555', studentName: 'जाधव शिवरुद्री राणी बापूराव', gender: 'मुलगी', dob: '2019-10-29', fatherName: 'बापूराव', motherName: 'राणी' },
+      { grade: 'Grade 2', rollNo: '10', regNo: '10', studentName: 'चन्ने समर्थ वर्षा संभा', gender: 'मुलगा', dob: '2019-10-06', fatherName: 'संभा', motherName: 'वर्षा' },
+
+      // इयत्ता ३ री (10)
+      { grade: 'Grade 3', rollNo: '1', studentName: 'आराध्या ज्ञानेश्वर जाधव', gender: 'मुलगी', apaarId: '22780630579', fatherName: 'ज्ञानेश्वर', motherName: 'मीना' },
+      { grade: 'Grade 3', rollNo: '2', studentName: 'अनुष्का अविनाश जाधव', gender: 'मुलगी', apaarId: '22716418408', fatherName: 'अविनाश', motherName: 'जयश्री' },
+      { grade: 'Grade 3', rollNo: '3', studentName: 'आर्यन अमोल घोंगडे', gender: 'मुलगा', apaarId: '22955235306', fatherName: 'अमोल', motherName: 'पूनम' },
+      { grade: 'Grade 3', rollNo: '4', studentName: 'दाजीबा संतोष जाधव', gender: 'मुलगा', apaarId: '22659024495', fatherName: 'संतोष', motherName: 'शीतल' },
+      { grade: 'Grade 3', rollNo: '5', studentName: 'गजानन गोरखनाथ जाधव', gender: 'मुलगा', apaarId: '22838845984', fatherName: 'गोरखनाथ', motherName: 'सौमित्रा' },
+      { grade: 'Grade 3', rollNo: '6', studentName: 'गजराज एकनाथ जाधव', gender: 'मुलगा', apaarId: '22773571094', fatherName: 'एकनाथ', motherName: 'उषा' },
+      { grade: 'Grade 3', rollNo: '7', studentName: 'हिंदवी सतीश जाधव', gender: 'मुलगी', apaarId: '22670751288', fatherName: 'सतीश', motherName: 'ज्योती' },
+      { grade: 'Grade 3', rollNo: '8', studentName: 'प्रभाकर केशव जाधव', gender: 'मुलगा', apaarId: '22766928405', fatherName: 'केशव', motherName: 'राधिका' },
+      { grade: 'Grade 3', rollNo: '9', studentName: 'स्वरा ज्ञानेश्वर जाधव', gender: 'मुलगी', apaarId: '22768741065', fatherName: 'ज्ञानेश्वर', motherName: 'ज्योती' },
+      { grade: 'Grade 3', rollNo: '10', studentName: 'यश दीपक गाडे', gender: 'मुलगा', apaarId: '22888471257', fatherName: 'दीपक', motherName: 'विमल' },
+
+      // इयत्ता ४ थी (20)
+      { grade: 'Grade 4', rollNo: '1', studentName: 'अभिषेक अमोल जाधव', gender: 'मुलगा' },
+      { grade: 'Grade 4', rollNo: '2', studentName: 'आराध्या शामराव कदम', gender: 'मुलगी' },
+      { grade: 'Grade 4', rollNo: '3', studentName: 'धनराज अंगद जाधव', gender: 'मुलगा' },
+      { grade: 'Grade 4', rollNo: '4', studentName: 'दिव्या विलास जोगदंड', gender: 'मुलगी' },
+      { grade: 'Grade 4', rollNo: '5', studentName: 'गंगाप्रसाद त्र्यंबक जाधव', gender: 'मुलगा' },
+      { grade: 'Grade 4', rollNo: '6', studentName: 'जयराज सुधाकर जाधव', gender: 'मुलगा' },
+      { grade: 'Grade 4', rollNo: '7', studentName: 'ईश्वरी दादाराव काळे', gender: 'मुलगी' },
+      { grade: 'Grade 4', rollNo: '8', studentName: 'कल्याण संतोष जाधव', gender: 'मुलगा' },
+      { grade: 'Grade 4', rollNo: '9', studentName: 'कृपा संदीप जाधव', gender: 'मुलगी' },
+      { grade: 'Grade 4', rollNo: '10', studentName: 'कृष्णा संजय काळे', gender: 'मुलगा' },
+      { grade: 'Grade 4', rollNo: '11', studentName: 'कृष्णाळी जळबाजी जाधव', gender: 'मुलगी' },
+      { grade: 'Grade 4', rollNo: '12', studentName: 'लक्ष्मण देवानंद खाडे', gender: 'मुलगा' },
+      { grade: 'Grade 4', rollNo: '13', studentName: 'माधव संदीप जाधव', gender: 'मुलगा' },
+      { grade: 'Grade 4', rollNo: '14', studentName: 'मयुरी मारोती जाधव', gender: 'मुलगी' },
+      { grade: 'Grade 4', rollNo: '15', studentName: 'रितिका मच्छिंद्र जाधव', gender: 'मुलगी' },
+      { grade: 'Grade 4', rollNo: '16', studentName: 'शिवम राजू जाधव', gender: 'मुलगा' },
+      { grade: 'Grade 4', rollNo: '17', studentName: 'श्रद्धा मुंजाजी जाधव', gender: 'मुलगी' },
+      { grade: 'Grade 4', rollNo: '18', studentName: 'स्वराज संदीप जाधव', gender: 'मुलगा' },
+      { grade: 'Grade 4', rollNo: '19', studentName: 'स्वरांजली संजय जाधव', gender: 'मुलगी' },
+      { grade: 'Grade 4', rollNo: '20', studentName: 'अदिती', gender: 'मुलगी' },
+
+      // इयत्ता ५ वी (12)
+      { grade: 'Grade 5', rollNo: '1', studentName: 'अयोध्या सुलोचना संदिप', gender: 'मुलगी', fatherName: 'संदिप', motherName: 'सुलोचना' },
+      { grade: 'Grade 5', rollNo: '2', studentName: 'अनुष्का अश्विनी बापूराव शिंदे', gender: 'मुलगी', fatherName: 'बापूराव', motherName: 'अश्विनी' },
+      { grade: 'Grade 5', rollNo: '3', studentName: 'गौरी सौमित्रा गोरखनाथ जाधव', gender: 'मुलगी', fatherName: 'गोरखनाथ', motherName: 'सौमित्रा' },
+      { grade: 'Grade 5', rollNo: '4', studentName: 'अर्पिता पुजा अरविंद जाधव', gender: 'मुलगी', fatherName: 'अरविंद', motherName: 'पुजा' },
+      { grade: 'Grade 5', rollNo: '5', studentName: 'गंगासागर शितल संतोष जाधव', gender: 'मुलगी', fatherName: 'संतोष', motherName: 'शितल' },
+      { grade: 'Grade 5', rollNo: '6', studentName: 'भक्ती आशा कैलास जोगदंड', gender: 'मुलगी', fatherName: 'कैलास', motherName: 'आशा' },
+      { grade: 'Grade 5', rollNo: '7', studentName: 'अपर्णा पुनम अमोल घोंगडे', gender: 'मुलगी', fatherName: 'अमोल', motherName: 'पुनम' },
+      { grade: 'Grade 5', rollNo: '8', studentName: 'कृष्णा विलास औते', gender: 'मुलगा' },
+      { grade: 'Grade 5', rollNo: '9', studentName: 'रितेश मच्छिंद्रनाथ जाधव', gender: 'मुलगा' },
+      { grade: 'Grade 5', rollNo: '10', studentName: 'रुद्र संतोष शिंदे', gender: 'मुलगा' },
+      { grade: 'Grade 5', rollNo: '11', studentName: 'साहेबराव नंदकिशोर जाधव', gender: 'मुलगा' },
+      { grade: 'Grade 5', rollNo: '12', studentName: 'शिवराज गजानन खुलखुळे', gender: 'मुलगा' }
+    ];
+
+    /* ================= UTILITIES ================= */
+    function esc(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function toMarathiDigits(val) {
+      const map = { '0':'०','1':'१','2':'२','3':'३','4':'४','5':'५','6':'६','7':'७','8':'८','9':'९' };
+      return String(val == null ? '' : val).replace(/[0-9]/g, d => map[d]);
+    }
+
+    function calcAgeFromDob(dob) {
+      if (!dob) return '';
+      const d = new Date(dob);
+      if (isNaN(d.getTime())) return '';
+      const now = new Date();
+      let age = now.getFullYear() - d.getFullYear();
+      const m = now.getMonth() - d.getMonth();
+      if (m < 0 || (m === 0 && now.getDate() < d.getDate())) age--;
+      return age > 0 && age < 25 ? toMarathiDigits(age) : '';
+    }
+
+    function formatMarathiBirthday(dob) {
+      if (!dob) return '';
+      const parts = dob.split('-');
+      if (parts.length !== 3) return dob;
+      const day = parseInt(parts[2], 10);
+      const mon = parseInt(parts[1], 10) - 1;
+      if (isNaN(day) || mon < 0 || mon > 11) return dob;
+      return toMarathiDigits(day) + ' ' + MARATHI_MONTHS[mon];
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    let confirmCallback = null;
+    function openConfirm(title, msg, onYes) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-msg').textContent = msg;
+      confirmCallback = onYes;
+      document.getElementById('confirm-modal').classList.add('open');
+    }
+
+    /* ================= DEFENSIVE DATA MODEL ================= */
+    function createEmptyDomain() {
+      return {
+        goals: [],
+        competencies: '',
+        learningOutcomes: '',
+        activity: '',
+        rubric: {
+          awareness: { level: '', beginner: '', proficient: '', advanced: '' },
+          sensitivity: { level: '', beginner: '', proficient: '', advanced: '' },
+          creativity: { level: '', beginner: '', proficient: '', advanced: '' }
+        },
+        teacherNotes: '',
+        selfAssess: { liked: '', easy: '', needed: [] },
+        peerAssess: { liked: '', easy: '', needed: [] },
+        parentObs: { resources: [], other: '', remarks: '' }
+      };
+    }
+
+    function normalizeStudent(raw, idx) {
+      const s = raw && typeof raw === 'object' ? raw : {};
+      const a1 = (s.partA1 && typeof s.partA1 === 'object') ? s.partA1 : ((s.general && typeof s.general === 'object') ? s.general : {});
+      const grade = a1.grade || s.grade || 'Grade 1';
+      const dob = a1.dob != null ? a1.dob : (s.dob || '');
+
+      const partA1 = {
+        schoolName: a1.schoolName || SCHOOL_DEFAULTS.schoolName,
+        address: a1.address || SCHOOL_DEFAULTS.address,
+        village: a1.village || SCHOOL_DEFAULTS.village,
+        brc: a1.brc || SCHOOL_DEFAULTS.brc,
+        crc: a1.crc || SCHOOL_DEFAULTS.crc,
+        district: a1.district || SCHOOL_DEFAULTS.district,
+        state: a1.state || SCHOOL_DEFAULTS.state,
+        pinCode: a1.pinCode || SCHOOL_DEFAULTS.pinCode,
+        udise: a1.udise || SCHOOL_DEFAULTS.udise,
+        teacherCode: a1.teacherCode || CLASS_TEACHERS[grade] || '',
+        studentName: a1.studentName != null ? a1.studentName : (s.studentName || 'नवीन विद्यार्थी'),
+        fatherName: a1.fatherName != null ? a1.fatherName : (s.fatherName || ''),
+        motherName: a1.motherName != null ? a1.motherName : (s.motherName || ''),
+        dob: dob,
+        gender: a1.gender != null ? a1.gender : (s.gender || 'मुलगा'),
+        apaarId: a1.apaarId != null ? a1.apaarId : (s.apaarId || ''),
+        udid: a1.udid || '',
+        grade: grade,
+        rollNo: a1.rollNo != null ? a1.rollNo : (s.rollNo || String((idx || 0) + 1)),
+        regNo: a1.regNo != null ? a1.regNo : (s.regNo || ''),
+        section: a1.section || SCHOOL_DEFAULTS.section,
+        photo: a1.photo || ''
+      };
+
+      const att = s.attendance && typeof s.attendance === 'object' ? s.attendance : {};
+      const attendance = {
+        schoolDays: Array.isArray(att.schoolDays) && att.schoolDays.length === 12 ? att.schoolDays : Array(12).fill(''),
+        presentDays: Array.isArray(att.presentDays) && att.presentDays.length === 12 ? att.presentDays : Array(12).fill(''),
+        reasons: Array.isArray(att.reasons) && att.reasons.length === 12 ? att.reasons : Array(12).fill('')
+      };
+
+      const inter = s.interests && typeof s.interests === 'object' ? s.interests : {};
+      const interests = {
+        selected: Array.isArray(inter.selected) ? inter.selected : [],
+        otherText: inter.otherText || ''
+      };
+
+      const a2 = (s.partA2 && typeof s.partA2 === 'object') ? s.partA2 : ((s.surroundings && typeof s.surroundings === 'object') ? s.surroundings : {});
+      const partA2 = {
+        meDrawing: a2.meDrawing || '',
+        familyDrawing: a2.familyDrawing || '',
+        age: a2.age != null && a2.age !== '' ? a2.age : calcAgeFromDob(dob),
+        birthday: a2.birthday != null && a2.birthday !== '' ? a2.birthday : formatMarathiBirthday(dob),
+        liveIn: a2.liveIn || 'महागाव',
+        friends: Array.isArray(a2.friends) && a2.friends.length === 5 ? a2.friends : ['', '', '', '', ''],
+        dream: a2.dream || '',
+        fav: {
+          colour: (a2.fav && a2.fav.colour) || '',
+          food: (a2.fav && a2.fav.food) || '',
+          animal: (a2.fav && a2.fav.animal) || '',
+          flower: (a2.fav && a2.fav.flower) || '',
+          sport: (a2.fav && a2.fav.sport) || '',
+          subject: (a2.fav && a2.fav.subject) || ''
+        }
+      };
+
+      const domains = [];
+      for (let i = 0; i < 6; i++) {
+        const d = (Array.isArray(s.domains) && s.domains[i]) ? s.domains[i] : {};
+        const def = createEmptyDomain();
+        domains.push({
+          goals: Array.isArray(d.goals) ? d.goals : [],
+          competencies: d.competencies || '',
+          learningOutcomes: d.learningOutcomes || '',
+          activity: d.activity || '',
+          rubric: {
+            awareness: Object.assign({}, def.rubric.awareness, d.rubric && d.rubric.awareness),
+            sensitivity: Object.assign({}, def.rubric.sensitivity, d.rubric && d.rubric.sensitivity),
+            creativity: Object.assign({}, def.rubric.creativity, d.rubric && d.rubric.creativity)
+          },
+          teacherNotes: d.teacherNotes || '',
+          selfAssess: {
+            liked: (d.selfAssess && d.selfAssess.liked) || '',
+            easy: (d.selfAssess && d.selfAssess.easy) || '',
+            needed: (d.selfAssess && Array.isArray(d.selfAssess.needed)) ? d.selfAssess.needed : []
+          },
+          peerAssess: {
+            liked: (d.peerAssess && d.peerAssess.liked) || '',
+            easy: (d.peerAssess && d.peerAssess.easy) || '',
+            needed: (d.peerAssess && Array.isArray(d.peerAssess.needed)) ? d.peerAssess.needed : []
+          },
+          parentObs: {
+            resources: (d.parentObs && Array.isArray(d.parentObs.resources)) ? d.parentObs.resources : [],
+            other: (d.parentObs && d.parentObs.other) || '',
+            remarks: (d.parentObs && d.parentObs.remarks) || ''
+          }
+        });
+      }
+
+      const partC = (s.partC && Array.isArray(s.partC.summaries) && s.partC.summaries.length === 6)
+        ? { summaries: s.partC.summaries }
+        : { summaries: ['', '', '', '', '', ''] };
+
+      const cr = s.credits && typeof s.credits === 'object' ? s.credits : {};
+      const credits = {
+        bv1: Array.isArray(cr.bv1) && cr.bv1.length === 6 ? cr.bv1 : Array(6).fill(''),
+        bv2: Array.isArray(cr.bv2) && cr.bv2.length === 6 ? cr.bv2 : Array(6).fill(''),
+        bv3: Array.isArray(cr.bv3) && cr.bv3.length === 6 ? cr.bv3 : Array(6).fill(''),
+        g1: Array.isArray(cr.g1) && cr.g1.length === 6 ? cr.g1 : Array(6).fill(''),
+        g2: Array.isArray(cr.g2) && cr.g2.length === 6 ? cr.g2 : Array(6).fill(''),
+        g3: Array.isArray(cr.g3) && cr.g3.length === 6 ? cr.g3 : Array(6).fill(''),
+        g4: Array.isArray(cr.g4) && cr.g4.length === 6 ? cr.g4 : Array(6).fill(''),
+        g5: Array.isArray(cr.g5) && cr.g5.length === 6 ? cr.g5 : Array(6).fill('')
+      };
+
+      return {
+        id: s.id || ('stu_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7)),
+        partA1,
+        attendance,
+        interests,
+        partA2,
+        domains,
+        partC,
+        credits
+      };
+    }
+
+    function buildDefaultStudents() {
+      return DEFAULT_63_STUDENTS.map((item, idx) => normalizeStudent({
+        id: 'zpps_mh_' + (idx + 1),
+        partA1: item
+      }, idx));
+    }
+
+    /* ================= APP STATE & STORAGE ================= */
+    let appState = {
+      students: [],
+      activeStudentId: '',
+      classFilter: 'ALL',
+      activePage: 0
+    };
+
+    function loadState() {
+      try {
+        let raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          for (let i = 0; i < LEGACY_KEYS.length; i++) {
+            const legacy = localStorage.getItem(LEGACY_KEYS[i]);
+            if (legacy) { raw = legacy; break; }
+          }
+        }
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.students) && parsed.students.length > 0) {
+            appState.students = parsed.students.map((s, i) => normalizeStudent(s, i));
+            appState.activeStudentId = appState.students.some(s => s.id === parsed.activeStudentId)
+              ? parsed.activeStudentId : appState.students[0].id;
+            appState.classFilter = parsed.classFilter || 'ALL';
+            appState.activePage = (typeof parsed.activePage === 'number' && parsed.activePage >= 0 && parsed.activePage < PAGE_META.length)
+              ? parsed.activePage : 0;
+            saveState();
+            return;
+          }
+        }
+      } catch (err) {
+        console.warn('Storage load fallback:', err);
+      }
+      appState.students = buildDefaultStudents();
+      appState.activeStudentId = appState.students[0].id;
+      appState.classFilter = 'ALL';
+      appState.activePage = 0;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        console.warn('Storage save skipped:', err);
+      }
+    }
+
+    function getActiveStudent() {
+      let st = appState.students.find(s => s.id === appState.activeStudentId);
+      if (!st) {
+        st = appState.students[0];
+        appState.activeStudentId = st.id;
+      }
+      return st;
+    }
+
+    function getFilteredStudents() {
+      if (appState.classFilter === 'ALL') return appState.students;
+      return appState.students.filter(s => s.partA1.grade === appState.classFilter);
+    }
+
+    /* ================= INLINE SVGS ================= */
+    function svgMinistry() {
+      return '<svg width="118" height="58" viewBox="0 0 118 58" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect width="118" height="58" rx="8" fill="#FFF" stroke="#E2CBB8"/>' +
+        '<circle cx="24" cy="24" r="14" fill="#FFF3E0" stroke="#E66A1F" stroke-width="1.5"/>' +
+        '<circle cx="24" cy="24" r="9" fill="none" stroke="#5A2D0C" stroke-width="1.2"/>' +
+        '<text x="24" y="27" text-anchor="middle" font-size="8.5" font-weight="800" fill="#5A2D0C">सत्यमेव</text>' +
+        '<text x="44" y="22" font-size="10.5" font-weight="800" fill="#5A2D0C">शिक्षा मंत्रालय</text>' +
+        '<text x="44" y="34" font-size="8.5" font-weight="700" fill="#E66A1F">भारत सरकार</text>' +
+        '<text x="44" y="45" font-size="7.2" fill="#6E5849">Ministry of Education</text></svg>';
+    }
+
+    function svgParakh() {
+      return '<svg width="136" height="58" viewBox="0 0 136 58" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect width="136" height="58" rx="8" fill="#FFF" stroke="#E2CBB8"/>' +
+        '<rect x="12" y="28" width="12" height="18" rx="2" fill="#5E2D79"/>' +
+        '<rect x="27" y="24" width="12" height="22" rx="2" fill="#C2185B"/>' +
+        '<rect x="42" y="20" width="12" height="26" rx="2" fill="#E64A19"/>' +
+        '<rect x="57" y="16" width="12" height="30" rx="2" fill="#F57C00"/>' +
+        '<rect x="72" y="12" width="12" height="34" rx="2" fill="#FBC02D"/>' +
+        '<path d="M12 24 Q 48 18 88 8" fill="none" stroke="#F57C00" stroke-width="3" stroke-linecap="round"/>' +
+        '<polygon points="88,8 80,6 85,14" fill="#F57C00"/>' +
+        '<text x="92" y="27" font-size="11" font-weight="800" fill="#5A2D0C">PARAKH</text>' +
+        '<text x="92" y="38" font-size="7.5" font-weight="700" fill="#E66A1F">परख</text>' +
+        '<text x="12" y="54" font-size="6.8" fill="#6E5849">समग्र विकासासाठी मूल्यमापन</text></svg>';
+    }
+
+    function svgNcert() {
+      return '<svg width="118" height="58" viewBox="0 0 118 58" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect width="118" height="58" rx="8" fill="#FFF" stroke="#E2CBB8"/>' +
+        '<circle cx="24" cy="27" r="14" fill="#E1F5FE" stroke="#0277BD" stroke-width="1.5"/>' +
+        '<path d="M17 31 Q24 16 31 31" fill="none" stroke="#0277BD" stroke-width="2"/>' +
+        '<circle cx="24" cy="24" r="3.5" fill="#E66A1F"/>' +
+        '<text x="44" y="23" font-size="11" font-weight="800" fill="#0277BD">NCERT</text>' +
+        '<text x="44" y="35" font-size="8.5" font-weight="700" fill="#5A2D0C">एनसीईआरटी</text>' +
+        '<text x="44" y="46" font-size="7" fill="#6E5849">विद्ययाऽमृतमश्नुते</text></svg>';
+    }
+
+    function svgProficiencyCircle(activeLevel, titleLabel) {
+      const isAdv = activeLevel === 'advanced';
+      const isPro = activeLevel === 'proficient';
+      const isBeg = activeLevel === 'beginner';
+      return `<svg viewBox="0 0 220 220" width="200" height="200" xmlns="http://www.w3.org/2000/svg" style="display:block; margin:0 auto;">
+        <circle cx="110" cy="110" r="100" fill="#BBDEFB" stroke="${isAdv ? '#E65100' : '#1976D2'}" stroke-width="${isAdv ? 5 : 2}"/>
+        <circle cx="110" cy="132" r="74" fill="#7986CB" stroke="${isPro ? '#E65100' : '#FFF'}" stroke-width="${isPro ? 5 : 2}"/>
+        <polygon points="58,162 110,94 162,162" fill="#455A64" opacity="0.55"/>
+        <polygon points="94,114 110,94 126,114 116,110 110,116 104,110" fill="#FFF" opacity="0.85"/>
+        <circle cx="110" cy="158" r="45" fill="#A5D6A7" stroke="${isBeg ? '#E65100' : '#FFF'}" stroke-width="${isBeg ? 5 : 2}"/>
+        <path d="M74 176 Q110 156 146 176" fill="none" stroke="#0288D1" stroke-width="6" opacity="0.7"/>
+        <line x1="68" y1="202" x2="68" y2="18" stroke="#4A148C" stroke-width="2.5"/>
+        <polygon points="68,10 62,22 74,22" fill="#4A148C"/>
+        <text x="12" y="100" font-size="11" font-weight="800" fill="#4A148C">प्रावीण्य</text>
+        <text x="14" y="114" font-size="11" font-weight="800" fill="#4A148C">पातळी</text>
+        <text x="122" y="44" text-anchor="middle" font-size="14" font-weight="800" fill="${isAdv ? '#BF360C' : '#0D47A1'}">प्रगत ${isAdv ? '✓' : ''}</text>
+        <text x="122" y="88" text-anchor="middle" font-size="13.5" font-weight="800" fill="${isPro ? '#FFF59D' : '#FFFFFF'}">प्रवीण ${isPro ? '✓' : ''}</text>
+        <text x="115" y="164" text-anchor="middle" font-size="13.5" font-weight="800" fill="${isBeg ? '#BF360C' : '#1B5E20'}">प्रारंभिक ${isBeg ? '✓' : ''}</text>
+        ${titleLabel ? `<text x="110" y="216" text-anchor="middle" font-size="12" font-weight="800" fill="#5A2D0C">${esc(titleLabel)}</text>` : ''}
+      </svg>`;
+    }
+
+    function svgFace(type) {
+      if (type === 'yes') {
+        return '<svg width="26" height="26" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#FFF3E0" stroke="#E66A1F" stroke-width="2"/><circle cx="11" cy="13" r="1.8" fill="#E66A1F"/><circle cx="21" cy="13" r="1.8" fill="#E66A1F"/><path d="M10 19 Q16 25 22 19" fill="none" stroke="#E66A1F" stroke-width="2" stroke-linecap="round"/></svg>';
+      }
+      if (type === 'no') {
+        return '<svg width="26" height="26" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#FFF3E0" stroke="#E66A1F" stroke-width="2"/><circle cx="11" cy="13" r="1.8" fill="#E66A1F"/><circle cx="21" cy="13" r="1.8" fill="#E66A1F"/><line x1="11" y1="21" x2="21" y2="21" stroke="#E66A1F" stroke-width="2" stroke-linecap="round"/></svg>';
+      }
+      return '<svg width="26" height="26" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#FFF3E0" stroke="#E66A1F" stroke-width="2"/><text x="16" y="21" text-anchor="middle" font-size="13" font-weight="800" fill="#E66A1F">??</text></svg>';
+    }
+
+    /* ================= COMPLETION HELPERS ================= */
+    function isPageCompleted(stu, pageId) {
+      if (pageId === 0) return Boolean(stu.partA1.studentName);
+      if (pageId === 1) return Boolean(stu.partA1.studentName && (stu.partA1.dob || stu.partA1.apaarId || stu.interests.selected.length));
+      if (pageId === 2) return Boolean(stu.partA2.dream || stu.partA2.fav.colour || stu.partA2.meDrawing);
+      if (pageId >= 3 && pageId <= 14) {
+        const dIdx = Math.floor((pageId - 3) / 2);
+        const dom = stu.domains[dIdx];
+        if (pageId % 2 === 1) {
+          return Boolean(dom.goals.length || dom.activity || dom.rubric.awareness.level || dom.rubric.sensitivity.level || dom.rubric.creativity.level);
+        }
+        return Boolean(dom.teacherNotes || dom.selfAssess.liked || dom.peerAssess.liked || dom.parentObs.resources.length);
+      }
+      if (pageId === 15) return stu.partC.summaries.some(Boolean);
+      if (pageId === 16) return stu.credits.bv1.some(Boolean);
+      if (pageId === 17) return stu.credits.bv2.some(Boolean) || stu.credits.bv3.some(Boolean);
+      if (pageId === 18) return stu.credits.g1.some(Boolean) || stu.credits.g2.some(Boolean);
+      if (pageId === 19) return stu.credits.g3.some(Boolean) || stu.credits.g4.some(Boolean);
+      if (pageId === 20) return stu.credits.g5.some(Boolean);
+      return true;
+    }
+
+    function calcCompletionPercent(stu) {
+      let done = 0;
+      for (let p = 1; p <= 20; p++) {
+        if (isPageCompleted(stu, p)) done++;
+      }
+      return Math.round((done / 20) * 100);
+    }
+
+    function computeDominantLevel(dom) {
+      const score = { beginner: 1, proficient: 2, advanced: 3 };
+      const vals = ABILITIES.map(a => score[dom.rubric[a.key].level] || 0).filter(v => v > 0);
+      if (!vals.length) return '';
+      const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+      if (avg >= 2.5) return 'advanced';
+      if (avg >= 1.6) return 'proficient';
+      return 'beginner';
+    }
+
+    function computeAbilityOverall(stu, abKey) {
+      const score = { beginner: 1, proficient: 2, advanced: 3 };
+      const vals = stu.domains.map(d => score[d.rubric[abKey].level] || 0).filter(v => v > 0);
+      if (!vals.length) return '';
+      const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+      if (avg >= 2.5) return 'advanced';
+      if (avg >= 1.6) return 'proficient';
+      return 'beginner';
+    }
+
+    /* ================= RENDERING CONTROLS & SIDEBAR ================= */
+    function renderClassPills() {
+      const counts = { ALL: appState.students.length, 'Grade 1': 0, 'Grade 2': 0, 'Grade 3': 0, 'Grade 4': 0, 'Grade 5': 0 };
+      appState.students.forEach(s => { if (counts[s.partA1.grade] != null) counts[s.partA1.grade]++; });
+      const pills = [
+        { key: 'ALL', label: `सर्व (${toMarathiDigits(counts.ALL)})` },
+        { key: 'Grade 1', label: `१ ली (${toMarathiDigits(counts['Grade 1'])})` },
+        { key: 'Grade 2', label: `२ री (${toMarathiDigits(counts['Grade 2'])})` },
+        { key: 'Grade 3', label: `३ री (${toMarathiDigits(counts['Grade 3'])})` },
+        { key: 'Grade 4', label: `४ थी (${toMarathiDigits(counts['Grade 4'])})` },
+        { key: 'Grade 5', label: `५ वी (${toMarathiDigits(counts['Grade 5'])})` }
+      ];
+      document.getElementById('class-pills').innerHTML = pills.map(p =>
+        `<button class="pill-btn ${appState.classFilter === p.key ? 'active' : ''}" data-class-filter="${p.key}">${p.label}</button>`
+      ).join('');
+      document.getElementById('total-stu-count').textContent = toMarathiDigits(appState.students.length);
+    }
+
+    function renderStudentSelect() {
+      const list = getFilteredStudents();
+      const sel = document.getElementById('student-select');
+      if (!list.length) {
+        sel.innerHTML = '<option value="">या इयत्तेत विद्यार्थी नाहीत</option>';
+        return;
+      }
+      if (!list.some(s => s.id === appState.activeStudentId)) {
+        appState.activeStudentId = list[0].id;
+      }
+      sel.innerHTML = list.map(s => {
+        const gLabel = GRADE_LABELS[s.partA1.grade] || s.partA1.grade;
+        return `<option value="${esc(s.id)}" ${s.id === appState.activeStudentId ? 'selected' : ''}>${esc(gLabel)} | क्र.${esc(s.partA1.rollNo)} — ${esc(s.partA1.studentName)}</option>`;
+      }).join('');
+    }
+
+    function renderSidebar() {
+      const stu = getActiveStudent();
+      document.getElementById('sidebar-list').innerHTML = PAGE_META.map(p => {
+        const done = isPageCompleted(stu, p.id);
+        const active = appState.activePage === p.id;
+        return `<div class="nav-item ${active ? 'active' : ''}" data-goto-page="${p.id}">
+          <div class="nav-item-main">
+            <span class="nav-dot ${done ? 'done' : ''}"></span>
+            <span class="nav-label">${esc(p.short)}</span>
+          </div>
+          <button class="nav-print-btn" data-quick-print="${p.id}" title="हे पृष्ठ प्रिंट करा">🖨️</button>
+        </div>`;
+      }).join('');
+    }
+
+    /* ================= PAGE BUILDERS ================= */
+    function pageWrapper(pageId, title, innerHtml, footerLabel) {
+      const activeClass = appState.activePage === pageId ? 'active-view' : '';
+      return `<section class="hpc-page ${activeClass}" data-page-id="${pageId}">
+        <div class="page-toolbar">
+          <div class="page-toolbar-title">${esc(title)}</div>
+          <div class="page-toolbar-actions">
+            ${pageId > 0 ? `<button class="btn-outline" data-goto-page="${pageId - 1}">◀ मागील</button>` : ''}
+            ${pageId < 21 ? `<button class="btn-outline" data-goto-page="${pageId + 1}">पुढील ▶</button>` : ''}
+            <button class="btn-print-page" data-quick-print="${pageId}">🖨️ हे पृष्ठ प्रिंट करा</button>
+          </div>
+        </div>
+        <div class="page-body">
+          ${innerHtml}
+          <div class="page-footer-num">${esc(footerLabel)}</div>
+        </div>
+      </section>`;
+    }
+
+    function buildPage0(stu) {
+      const a1 = stu.partA1;
+      const pct = calcCompletionPercent(stu);
+      const html = `<div class="cover-wrap">
+        <div class="cover-logos">${svgMinistry()}${svgParakh()}${svgNcert()}</div>
+        <div style="font-size:13px; font-weight:700; color:var(--brown);">राष्ट्रीय शैक्षणिक संशोधन व प्रशिक्षण परिषद (NCERT) • PARAKH</div>
+        <div class="cover-title-box">
+          <h1>समग्र प्रगती पत्रक (HPC)</h1>
+          <div style="font-size:14px; opacity:0.95;">Holistic Progress Card — राष्ट्रीय शैक्षणिक धोरण (NEP 2020)</div>
+          <div class="stage-tag">पायाभूत व पूर्वतयारी स्तर (इयत्ता १ ली ते ५ वी)</div>
+        </div>
+        <div class="cover-student-card">
+          <div style="font-size:14px; font-weight:800; color:var(--saffron-dark); margin-bottom:8px; border-bottom:1px solid var(--border); padding-bottom:5px;">
+            विद्यार्थी सारांश ओळखपत्र
+          </div>
+          <div class="grid-2" style="font-size:13px;">
+            <div><strong>विद्यार्थ्याचे नाव:</strong> ${esc(a1.studentName)}</div>
+            <div><strong>इयत्ता व तुकडी:</strong> ${esc(GRADE_LABELS[a1.grade] || a1.grade)} (${esc(a1.section)})</div>
+            <div><strong>हजेरी क्रमांक:</strong> ${esc(toMarathiDigits(a1.rollNo))}</div>
+            <div><strong>वर्गशिक्षक:</strong> ${esc(a1.teacherCode || CLASS_TEACHERS[a1.grade] || '')}</div>
+            <div style="grid-column: 1 / -1;"><strong>शाळा:</strong> ${esc(a1.schoolName)}, ${esc(a1.address)} (UDISE+: ${esc(a1.udise)})</div>
+          </div>
+          <div class="no-print" style="margin-top:12px;">
+            <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700; color:var(--brown);">
+              <span>पत्रक पूर्णता प्रगती</span>
+              <span>${toMarathiDigits(pct)}%</span>
+            </div>
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${pct}%;"></div></div>
+          </div>
+        </div>
+      </div>`;
+      return pageWrapper(0, PAGE_META[0].title, html, 'मुखपृष्ठ — समग्र प्रगती पत्रक (पायाभूत व पूर्वतयारी स्तर)');
+    }
+
+    function buildPage1(stu) {
+      const a1 = stu.partA1;
+      const att = stu.attendance;
+      let totalSchool = 0, totalPresent = 0;
+      att.schoolDays.forEach((v, i) => {
+        const sVal = parseFloat(v), pVal = parseFloat(att.presentDays[i]);
+        if (!isNaN(sVal)) totalSchool += sVal;
+        if (!isNaN(pVal)) totalPresent += pVal;
+      });
+      const totalPct = totalSchool > 0 ? Math.round((totalPresent / totalSchool) * 100) + '%' : '-';
+      const gradeRadios = Object.keys(GRADE_LABELS).map(gKey =>
+        `<label class="chip-label"><input type="radio" name="p1_grade" data-field="partA1.grade" value="${gKey}" ${a1.grade === gKey ? 'checked' : ''} /> ${GRADE_LABELS[gKey]}</label>`
+      ).join('');
+
+      const html = `
+        <div class="section-banner">भाग-अ (१) — सर्वसाधारण माहिती</div>
+        <div style="text-align:center; font-size:11.5px; color:var(--muted); margin-bottom:10px;">(शिक्षकांनी पालक / काळजीवाहू यांच्याशी चर्चा करून भरावे)</div>
+
+        <div class="sub-banner">शाळेची माहिती</div>
+        <div class="grid-3">
+          <div class="field" style="grid-column: span 2;"><label>शाळेचे नाव</label><input type="text" data-field="partA1.schoolName" value="${esc(a1.schoolName)}" /></div>
+          <div class="field"><label>UDISE+ कोड</label><input type="text" data-field="partA1.udise" value="${esc(a1.udise)}" /></div>
+          <div class="field" style="grid-column: span 2;"><label>शाळेचा पत्ता</label><input type="text" data-field="partA1.address" value="${esc(a1.address)}" /></div>
+          <div class="field"><label>गाव / वॉर्ड</label><input type="text" data-field="partA1.village" value="${esc(a1.village)}" /></div>
+          <div class="field"><label>तालुका / BRC</label><input type="text" data-field="partA1.brc" value="${esc(a1.brc)}" /></div>
+          <div class="field"><label>केंद्र / CRC</label><input type="text" data-field="partA1.crc" value="${esc(a1.crc)}" /></div>
+          <div class="field"><label>जिल्हा</label><input type="text" data-field="partA1.district" value="${esc(a1.district)}" /></div>
+          <div class="field"><label>राज्य</label><input type="text" data-field="partA1.state" value="${esc(a1.state)}" /></div>
+          <div class="field"><label>पिन कोड</label><input type="text" data-field="partA1.pinCode" value="${esc(a1.pinCode)}" /></div>
+          <div class="field"><label>वर्गशिक्षकाचे नाव / कोड</label><input type="text" data-field="partA1.teacherCode" value="${esc(a1.teacherCode)}" /></div>
+        </div>
+
+        <div class="sub-banner">विद्यार्थ्याची माहिती</div>
+        <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:flex-start;">
+          <div style="flex:1; min-width:260px;" class="grid-2">
+            <div class="field" style="grid-column: span 2;"><label>विद्यार्थ्याचे पूर्ण नाव</label><input type="text" data-field="partA1.studentName" value="${esc(a1.studentName)}" /></div>
+            <div class="field"><label>वडिलांचे नाव</label><input type="text" data-field="partA1.fatherName" value="${esc(a1.fatherName)}" /></div>
+            <div class="field"><label>आईचे नाव</label><input type="text" data-field="partA1.motherName" value="${esc(a1.motherName)}" /></div>
+            <div class="field"><label>जन्मतारीख</label><input type="date" data-field="partA1.dob" value="${esc(a1.dob)}" /></div>
+            <div class="field">
+              <label>लिंग</label>
+              <select data-field="partA1.gender">
+                <option value="मुलगा" ${a1.gender === 'मुलगा' ? 'selected' : ''}>मुलगा</option>
+                <option value="मुलगी" ${a1.gender === 'मुलगी' ? 'selected' : ''}>मुलगी</option>
+                <option value="इतर" ${a1.gender === 'इतर' ? 'selected' : ''}>इतर</option>
+              </select>
+            </div>
+            <div class="field"><label>APAAR ID / PEN क्रमांक</label><input type="text" data-field="partA1.apaarId" value="${esc(a1.apaarId)}" /></div>
+            <div class="field"><label>UDID (फक्त दिव्यांग विद्यार्थ्यांसाठी)</label><input type="text" data-field="partA1.udid" value="${esc(a1.udid)}" /></div>
+            <div class="field"><label>वर्गातील हजेरी क्र.</label><input type="text" data-field="partA1.rollNo" value="${esc(a1.rollNo)}" /></div>
+            <div class="field"><label>नोंदणी क्र. / जी.आर. क्र.</label><input type="text" data-field="partA1.regNo" value="${esc(a1.regNo)}" /></div>
+            <div class="field"><label>तुकडी</label><input type="text" data-field="partA1.section" value="${esc(a1.section)}" /></div>
+          </div>
+          <label class="photo-box" title="छायाचित्र अपलोड करा">
+            ${a1.photo ? `<img src="${esc(a1.photo)}" alt="विद्यार्थी छायाचित्र" />` : `<div class="photo-placeholder">📷<br/>विद्यार्थ्याचे<br/>छायाचित्र<br/>(क्लिक करा)</div>`}
+            <input type="file" accept="image/*" data-photo-upload="partA1.photo" style="display:none;" />
+          </label>
+        </div>
+
+        <div style="margin-top:8px;">
+          <label style="font-size:11.5px; font-weight:700; color:var(--brown);">इयत्ता निवडा:</label>
+          <div class="chip-grid">${gradeRadios}</div>
+        </div>
+
+        <div class="sub-banner">उपस्थिती (ATTENDANCE)</div>
+        <div class="table-wrap">
+          <table class="hpc-table">
+            <thead><tr><th>महिने</th>${MONTHS.map(m => `<th>${m}</th>`).join('')}<th>एकूण</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="left"><strong>शाळेचे एकूण दिवस</strong></td>
+                ${MONTHS.map((_, i) => `<td><input type="number" min="0" max="31" class="att-input" data-att="schoolDays" data-idx="${i}" value="${esc(att.schoolDays[i])}" /></td>`).join('')}
+                <td id="att-total-school"><strong>${totalSchool || '-'}</strong></td>
+              </tr>
+              <tr>
+                <td class="left"><strong>उपस्थित दिवस</strong></td>
+                ${MONTHS.map((_, i) => `<td><input type="number" min="0" max="31" class="att-input" data-att="presentDays" data-idx="${i}" value="${esc(att.presentDays[i])}" /></td>`).join('')}
+                <td id="att-total-present"><strong>${totalPresent || '-'}</strong></td>
+              </tr>
+              <tr>
+                <td class="left"><strong>उपस्थिती (%)</strong></td>
+                ${MONTHS.map((_, i) => {
+                  const s = parseFloat(att.schoolDays[i]), p = parseFloat(att.presentDays[i]);
+                  return `<td id="att-pct-${i}">${(s > 0 && !isNaN(p)) ? Math.round((p / s) * 100) + '%' : '-'}</td>`;
+                }).join('')}
+                <td id="att-total-pct"><strong>${totalPct}</strong></td>
+              </tr>
+              <tr>
+                <td class="left"><strong>कमी उपस्थितीची कारणे</strong></td>
+                ${MONTHS.map((_, i) => `<td><input type="text" class="att-reason" data-att="reasons" data-idx="${i}" value="${esc(att.reasons[i])}" /></td>`).join('')}
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="font-size:11px; color:var(--muted); margin-top:4px;">
+          टीप: कमी उपस्थितीसाठी निकष निश्चित करणे हा शिक्षण हक्क कायदा (RTE Act) अंतर्गत विद्यार्थ्याला वेळेवर मदत मिळावी यासाठीचा सकारात्मक उपाय आहे.
+        </div>
+
+        <div class="sub-banner">आवड (मला यात रस आहे) *</div>
+        <div class="chip-grid">
+          ${INTEREST_LIST.map(item =>
+            `<label class="chip-label"><input type="checkbox" data-interest="${esc(item)}" ${stu.interests.selected.includes(item) ? 'checked' : ''} /> ${esc(item)}</label>`
+          ).join('')}
+        </div>
+        <div class="field" style="margin-top:8px; max-width:380px;">
+          <label>इतर आवड (कृपया नमूद करा):</label>
+          <input type="text" data-field="interests.otherText" value="${esc(stu.interests.otherText)}" />
+        </div>
+      `;
+      return pageWrapper(1, PAGE_META[1].title, html, 'पृष्ठ १ — भाग-अ (१) सर्वसाधारण माहिती');
+    }
+
+    function buildPage2(stu) {
+      const a2 = stu.partA2;
+      const favItems = [
+        { key: 'colour', label: '🎨 रंग', color: '#E91E63' },
+        { key: 'food', label: '🍲 अन्न', color: '#FF9800' },
+        { key: 'animal', label: '🐘 प्राणी', color: '#4CAF50' },
+        { key: 'flower', label: '🌸 फूल', color: '#9C27B0' },
+        { key: 'sport', label: '⚽ खेळ', color: '#2196F3' },
+        { key: 'subject', label: '📘 विषय', color: '#795548' }
+      ];
+      const html = `
+        <div class="section-banner">भाग-अ (२) — मी आणि माझा परिसर</div>
+        <div class="scrapbook">
+          <div class="scrap-top">
+            <div class="draw-card">
+              <div class="draw-title">
+                <span>⭐ हे माझे चित्र (मी)</span>
+                <label class="btn-outline no-print" style="padding:2px 7px; font-size:11px; cursor:pointer;">
+                  📷 फोटो <input type="file" accept="image/*" data-canvas-photo="me" style="display:none;" />
+                </label>
+              </div>
+              <div class="draw-canvas-wrap"><canvas id="canvas-me"></canvas></div>
+              <div class="draw-tools no-print" data-tools-for="me">
+                <button class="color-dot active" data-pen-color="#2A1B12" style="background:#2A1B12;"></button>
+                <button class="color-dot" data-pen-color="#D32F2F" style="background:#D32F2F;"></button>
+                <button class="color-dot" data-pen-color="#1976D2" style="background:#1976D2;"></button>
+                <button class="color-dot" data-pen-color="#2E7D32" style="background:#2E7D32;"></button>
+                <button class="color-dot" data-pen-color="#F57C00" style="background:#F57C00;"></button>
+                <button class="btn-outline" data-pen-color="#FFFFFF" style="padding:2px 7px; font-size:11px;">खोडरबर</button>
+                <button class="btn-outline" data-canvas-clear="me" style="padding:2px 7px; font-size:11px;">साफ करा</button>
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+              <div style="background:#FFF; border:2px solid var(--saffron); border-radius:12px; padding:10px; text-align:center;">
+                <span style="font-weight:800; color:var(--brown);">मी </span>
+                <input type="text" data-field="partA2.age" value="${esc(a2.age)}" style="width:65px; text-align:center; font-weight:800; border:1.5px solid var(--saffron); border-radius:8px; padding:4px; font-family:inherit;" />
+                <span style="font-weight:800; color:var(--brown);"> वर्षांचा / ची आहे</span>
+              </div>
+              <div class="balloon-box">
+                <div style="font-size:12px; font-weight:700; margin-bottom:4px;">🎈 माझा वाढदिवस</div>
+                <input type="text" data-field="partA2.birthday" value="${esc(a2.birthday)}" placeholder="दिनांक व महिना" style="width:85%; text-align:center; border:none; border-radius:999px; padding:5px 8px; font-weight:700; font-family:inherit; color:var(--purple);" />
+                <div style="font-size:12px; font-weight:700; margin-top:4px;">रोजी आहे</div>
+              </div>
+              <div class="cloud-box">
+                <div style="font-size:12px; font-weight:800; color:#0277BD; margin-bottom:4px;">🏠 मी राहतो / राहते</div>
+                <input type="text" data-field="partA2.liveIn" value="${esc(a2.liveIn)}" style="width:92%; text-align:center; border:none; border-bottom:2px dotted #0288D1; padding:4px; font-weight:700; font-family:inherit;" />
+              </div>
+            </div>
+          </div>
+
+          <div class="scrap-top">
+            <div class="draw-card family">
+              <div class="draw-title">
+                <span>👨‍👩‍👧‍👦 हे माझे कुटुंब</span>
+                <label class="btn-outline no-print" style="padding:2px 7px; font-size:11px; cursor:pointer;">
+                  📷 फोटो <input type="file" accept="image/*" data-canvas-photo="family" style="display:none;" />
+                </label>
+              </div>
+              <div class="draw-canvas-wrap"><canvas id="canvas-family"></canvas></div>
+              <div class="draw-tools no-print" data-tools-for="family">
+                <button class="color-dot active" data-pen-color="#2A1B12" style="background:#2A1B12;"></button>
+                <button class="color-dot" data-pen-color="#D32F2F" style="background:#D32F2F;"></button>
+                <button class="color-dot" data-pen-color="#1976D2" style="background:#1976D2;"></button>
+                <button class="color-dot" data-pen-color="#2E7D32" style="background:#2E7D32;"></button>
+                <button class="color-dot" data-pen-color="#F57C00" style="background:#F57C00;"></button>
+                <button class="btn-outline" data-pen-color="#FFFFFF" style="padding:2px 7px; font-size:11px;">खोडरबर</button>
+                <button class="btn-outline" data-canvas-clear="family" style="padding:2px 7px; font-size:11px;">साफ करा</button>
+              </div>
+            </div>
+            <div>
+              <div class="friends-box">
+                <div style="font-size:13px; font-weight:800; color:#0277BD; margin-bottom:6px;">🤝 माझे मित्र-मैत्रिणी:</div>
+                ${a2.friends.map((f, i) => `
+                  <div style="display:flex; align-items:center; gap:6px; margin-bottom:5px;">
+                    <span style="color:#E66A1F; font-weight:800;">${toMarathiDigits(i + 1)}.</span>
+                    <input type="text" data-friend-idx="${i}" value="${esc(f)}" placeholder="मित्राचे नाव..." style="flex:1; border:none; border-bottom:1.5px dotted #78909C; padding:3px 4px; font-family:inherit; font-size:12.5px;" />
+                  </div>
+                `).join('')}
+              </div>
+              <div class="dream-box">
+                <div style="font-size:12.5px; font-weight:800; color:var(--purple); margin-bottom:5px;">🌟 मी मोठा/मोठी झाल्यावर ... बनेन:</div>
+                <input type="text" data-field="partA2.dream" value="${esc(a2.dream)}" placeholder="उदा. डॉक्टर, शिक्षक, शास्त्रज्ञ, सैनिक..." style="width:100%; border:none; border-bottom:2px solid var(--purple); padding:4px; font-weight:700; font-family:inherit;" />
+              </div>
+            </div>
+          </div>
+
+          <div style="font-size:13.5px; font-weight:800; color:var(--brown); margin-top:6px;">💛 माझे आवडते:</div>
+          <div class="fav-grid">
+            ${favItems.map(item => `
+              <div class="fav-card" style="border-top-color:${item.color};">
+                <div style="font-size:12px; font-weight:800; color:${item.color}; margin-bottom:4px;">${item.label}</div>
+                <input type="text" data-field="partA2.fav.${item.key}" value="${esc(a2.fav[item.key])}" style="width:100%; border:1px solid #E2CBB8; border-radius:6px; padding:4px 7px; font-family:inherit; font-size:12.5px;" />
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      return pageWrapper(2, PAGE_META[2].title, html, 'पृष्ठ २ — भाग-अ (२) मी आणि माझा परिसर');
+    }
+
+    function buildDomainOddPage(stu, domMeta) {
+      const dom = stu.domains[domMeta.idx];
+      const bankGroups = DOMAIN_BANK[domMeta.idx] || [];
+      const activeGroups = dom.goals.length > 0
+        ? dom.goals.map(gi => bankGroups[gi]).filter(Boolean)
+        : bankGroups;
+      const filterHint = dom.goals.length > 0
+        ? `निवडलेल्या उद्दिष्टांनुसार (${activeGroups.map(g => g.cg).join(', ')}) पर्याय दाखवले आहेत.`
+        : 'अभ्यासक्रमाचे उद्दिष्ट निवडल्यास त्यानुसार अचूक पर्याय फिल्टर होतील (सध्या या क्षेत्राचे सर्व पर्याय उपलब्ध आहेत).';
+
+      const compOptions = [];
+      const outOptions = [];
+      const actOptions = [];
+      activeGroups.forEach(g => {
+        g.competencies.forEach(t => compOptions.push({ cg: g.cg, text: t }));
+        g.outcomes.forEach(t => outOptions.push({ cg: g.cg, text: t }));
+        g.activities.forEach(t => actOptions.push({ cg: g.cg, text: t }));
+      });
+
+      const compLines = (dom.competencies || '').split('\n').map(s => s.trim()).filter(Boolean);
+      const outLines = (dom.learningOutcomes || '').split('\n').map(s => s.trim()).filter(Boolean);
+
+      const rubricBank = RUBRIC_BANK[domMeta.idx] || {};
+
+      const html = `
+        <div class="section-banner">भाग-ब — आकारिक मूल्यमापन आराखडा</div>
+        <div class="sub-banner">${esc(domMeta.title)}</div>
+
+        <table class="hpc-table" style="margin-bottom:12px;">
+          <tbody>
+            <tr>
+              <th style="width:26%;">अभ्यासक्रम उद्दिष्टे<br/><span style="font-weight:500; font-size:10.5px;">(एक किंवा अधिक निवडा)</span></th>
+              <td class="left">
+                ${domMeta.goals.map((g, gi) => `
+                  <label style="display:flex; align-items:flex-start; gap:7px; margin-bottom:5px; cursor:pointer; font-size:12.5px;">
+                    <input type="checkbox" data-dom-goal="${domMeta.idx}" data-goal-idx="${gi}" ${dom.goals.includes(gi) ? 'checked' : ''} style="margin-top:3px; accent-color:var(--saffron);" />
+                    <span>${esc(g)}</span>
+                  </label>
+                `).join('')}
+              </td>
+            </tr>
+            <tr>
+              <th>क्षमता (Competencies)</th>
+              <td class="left">
+                <div class="no-print">
+                  <div class="picker-hint">💡 ${esc(filterHint)}</div>
+                  <div class="picker-bar">
+                    <select class="picker-select" data-pick-append="${domMeta.idx}.competencies">
+                      <option value="">➕ क्षमता निवडा (उद्दिष्टानुसार)...</option>
+                      ${compOptions.map(o => `<option value="${esc(o.text)}">[${esc(o.cg)}] ${esc(o.text)}</option>`).join('')}
+                    </select>
+                    <button type="button" class="picker-btn" data-toggle-drawer="drawer-comp-${domMeta.idx}">📋 सर्व पर्याय पहा / निवडा</button>
+                    <button type="button" class="picker-btn" data-clear-dom-field="${domMeta.idx}.competencies">✕ पुसा</button>
+                  </div>
+                  <div id="drawer-comp-${domMeta.idx}" class="picker-drawer">
+                    ${compOptions.map(o => `
+                      <label class="picker-drawer-item">
+                        <input type="checkbox" data-drawer-check="${domMeta.idx}.competencies" value="${esc(o.text)}" ${compLines.includes(o.text) ? 'checked' : ''} />
+                        <span><span class="cg-badge">${esc(o.cg)}</span>${esc(o.text)}</span>
+                      </label>
+                    `).join('')}
+                  </div>
+                </div>
+                <textarea data-dom-field="${domMeta.idx}.competencies" placeholder="वरील पर्यायांमधून निवडा किंवा स्वतः लिहा...">${esc(dom.competencies)}</textarea>
+                <div class="print-mirror">${esc(dom.competencies)}</div>
+              </td>
+            </tr>
+            <tr>
+              <th>अध्ययन निष्पत्ती (Learning Outcomes)</th>
+              <td class="left">
+                <div class="no-print">
+                  <div class="picker-bar">
+                    <select class="picker-select" data-pick-append="${domMeta.idx}.learningOutcomes">
+                      <option value="">➕ अध्ययन निष्पत्ती निवडा...</option>
+                      ${outOptions.map(o => `<option value="${esc(o.text)}">[${esc(o.cg)}] ${esc(o.text)}</option>`).join('')}
+                    </select>
+                    <button type="button" class="picker-btn" data-toggle-drawer="drawer-out-${domMeta.idx}">📋 सर्व पर्याय पहा / निवडा</button>
+                    <button type="button" class="picker-btn accent" data-quickfill-outcomes="${domMeta.idx}">✨ निवडलेल्या उद्दिष्टांनुसार भरा</button>
+                    <button type="button" class="picker-btn" data-clear-dom-field="${domMeta.idx}.learningOutcomes">✕ पुसा</button>
+                  </div>
+                  <div id="drawer-out-${domMeta.idx}" class="picker-drawer">
+                    ${outOptions.map(o => `
+                      <label class="picker-drawer-item">
+                        <input type="checkbox" data-drawer-check="${domMeta.idx}.learningOutcomes" value="${esc(o.text)}" ${outLines.includes(o.text) ? 'checked' : ''} />
+                        <span><span class="cg-badge">${esc(o.cg)}</span>${esc(o.text)}</span>
+                      </label>
+                    `).join('')}
+                  </div>
+                </div>
+                <textarea data-dom-field="${domMeta.idx}.learningOutcomes" placeholder="वरील पर्यायांमधून निवडा किंवा स्वतः लिहा...">${esc(dom.learningOutcomes)}</textarea>
+                <div class="print-mirror">${esc(dom.learningOutcomes)}</div>
+              </td>
+            </tr>
+            <tr>
+              <th>उपक्रम (Activity)</th>
+              <td class="left">
+                <div class="no-print">
+                  <div class="picker-bar">
+                    <select class="picker-select" data-pick-append="${domMeta.idx}.activity">
+                      <option value="">➕ उपक्रम निवडा (उद्दिष्टानुसार)...</option>
+                      ${actOptions.map(o => `<option value="${esc(o.text)}">[${esc(o.cg)}] ${esc(o.text)}</option>`).join('')}
+                    </select>
+                    <button type="button" class="picker-btn" data-clear-dom-field="${domMeta.idx}.activity">✕ पुसा</button>
+                  </div>
+                  <div class="act-chips">
+                    ${actOptions.map(o => `<button type="button" class="act-chip" data-chip-append="${domMeta.idx}.activity" data-chip-val="${esc(o.text)}"><span class="cg-badge">${esc(o.cg)}</span>+ ${esc(o.text)}</button>`).join('')}
+                  </div>
+                </div>
+                <textarea data-dom-field="${domMeta.idx}.activity" placeholder="घेतलेल्या उपक्रमाचे वर्णन निवडा किंवा लिहा...">${esc(dom.activity)}</textarea>
+                <div class="print-mirror">${esc(dom.activity)}</div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="sub-banner" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px;">
+          <span>मूल्यमापन निकष (ASSESSMENT RUBRIC)</span>
+          <span class="no-print" style="display:flex; gap:6px;">
+            <button type="button" class="picker-btn accent" data-rubric-fill-all="${domMeta.idx}">✨ सर्व नमुना निकष भरा</button>
+            <button type="button" class="picker-btn" data-rubric-clear-all="${domMeta.idx}">✕ निकष पुसा</button>
+          </span>
+        </div>
+        <div class="table-wrap">
+          <table class="hpc-table">
+            <thead>
+              <tr>
+                <th style="width:15%;">क्षमता (Abilities)</th>
+                <th>प्रारंभिक (Beginner)</th>
+                <th>प्रवीण (Proficient)</th>
+                <th>प्रगत (Advanced)</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${ABILITIES.map(ab => {
+                const r = dom.rubric[ab.key];
+                return `<tr>
+                  <td><strong>${ab.label}</strong></td>
+                  ${LEVELS.map(lv => {
+                    const checked = r.level === lv.key;
+                    const cellOpts = (rubricBank[ab.key] && rubricBank[ab.key][lv.key]) || [];
+                    return `<td class="left rubric-cell ${checked ? 'selected' : ''}">
+                      <button type="button" class="rubric-status-btn ${checked ? 'active' : ''}" data-rubric-toggle="${domMeta.idx}.${ab.key}.${lv.key}">
+                        <span>${lv.label}</span>
+                        <span>${checked ? '✔ निवडलेले' : '✓ निवडा'}</span>
+                      </button>
+                      <select class="rubric-select no-print" data-rubric-pick="${domMeta.idx}.${ab.key}.${lv.key}">
+                        <option value="">पर्याय निवडा...</option>
+                        ${cellOpts.map((opt, oi) => `<option value="${esc(opt)}">${toMarathiDigits(oi + 1)}. ${esc(opt)}</option>`).join('')}
+                      </select>
+                      <textarea data-rubric-text="${domMeta.idx}.${ab.key}.${lv.key}" style="min-height:48px; font-size:11.5px;" placeholder="निरीक्षण नोंद निवडा किंवा लिहा...">${esc(r[lv.key])}</textarea>
+                      <div class="print-mirror">${esc(r[lv.key])}</div>
+                    </td>`;
+                  }).join('')}
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+        <div style="font-size:11px; color:var(--muted); margin-top:4px;">
+          टीप: या उपक्रमातील विद्यार्थ्यांच्या कामगिरीनुसार प्रत्येक क्षमतेसाठी योग्य प्रावीण्य पातळी निवडा व त्यानुसार निकष नोंदवा.
+        </div>
+      `;
+      return pageWrapper(domMeta.oddPage, PAGE_META[domMeta.oddPage].title, html, `पृष्ठ ${toMarathiDigits(domMeta.oddPage)} — ${domMeta.title}`);
+    }
+
+    function buildAssessRow(domIdx, kind, data) {
+      const isSelf = kind === 'self';
+      const badgeText = isSelf ? 'स्वयं मूल्यमापन' : 'सहपाठी मूल्यमापन';
+      const h1 = isSelf ? 'मला हा उपक्रम करायला आवडला' : 'माझ्या मित्राला हा उपक्रम आवडला';
+      const h2 = isSelf ? 'मला हा उपक्रम सोपा वाटला' : 'माझ्या मित्राला हा उपक्रम सोपा वाटला';
+      const h3 = isSelf ? 'हा उपक्रम करण्यासाठी मला मदत लागली...' : 'हा उपक्रम करण्यासाठी मित्राला मदत लागली...';
+      const needOpts = [
+        { k: 'classmate', l: 'वर्गमित्र', ic: '🧑‍🤝‍🧑' },
+        { k: 'teacher', l: 'शिक्षक', ic: '👩‍🏫' },
+        { k: 'books', l: 'पुस्तके', ic: '📖' },
+        { k: 'computer', l: 'संगणक', ic: '💻' },
+        { k: 'none', l: 'कोणीही नाही', ic: '🚫' }
+      ];
+
+      return `<div class="assess-row">
+        <div class="assess-badge ${kind}">${badgeText}</div>
+        <div class="assess-col">
+          <div class="assess-col-head" style="background:#43A047;">${h1}</div>
+          <div class="assess-col-body" style="background:#F1F8E9;">
+            ${[['yes','होय'], ['no','नाही'], ['dk','माहित नाही']].map(([k, l]) => `
+              <button type="button" class="circle-opt ${data.liked === k ? 'circled' : ''}" data-assess-single="${domIdx}.${kind}.liked.${k}">
+                ${svgFace(k)}<span>${l}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+        <div class="assess-col">
+          <div class="assess-col-head" style="background:#D81B60;">${h2}</div>
+          <div class="assess-col-body" style="background:#FCE4EC;">
+            ${[['yes','होय'], ['no','नाही'], ['dk','माहित नाही']].map(([k, l]) => `
+              <button type="button" class="circle-opt ${data.easy === k ? 'circled' : ''}" data-assess-single="${domIdx}.${kind}.easy.${k}">
+                ${svgFace(k)}<span>${l}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+        <div class="assess-col">
+          <div class="assess-col-head" style="background:#0288D1;">${h3}</div>
+          <div class="assess-col-body" style="background:#E1F5FE;">
+            ${needOpts.map(n => `
+              <button type="button" class="circle-opt ${data.needed.includes(n.k) ? 'circled' : ''}" data-assess-multi="${domIdx}.${kind}.needed.${n.k}">
+                <span style="font-size:18px; line-height:1.1;">${n.ic}</span><span>${n.l}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      </div>`;
+    }
+
+    function buildDomainEvenPage(stu, domMeta) {
+      const dom = stu.domains[domMeta.idx];
+      const domLevel = computeDominantLevel(dom);
+      const obsList = OBS_TEMPLATES[domMeta.idx] || [];
+      const html = `
+        <div class="section-banner">शिक्षकांचा अभिप्राय — ${esc(domMeta.short)}</div>
+
+        <div class="feedback-top">
+          <div style="text-align:center;">
+            <div style="font-size:11.5px; font-weight:800; color:var(--brown); margin-bottom:4px;">प्रावीण्य पातळी (रुब्रिकनुसार)</div>
+            ${svgProficiencyCircle(domLevel, '')}
+          </div>
+          <div class="field">
+            <label style="font-size:13px;">निरीक्षण नोंदी (Observational Notes)</label>
+            <div class="picker-bar no-print" style="margin-bottom:5px;">
+              <select class="picker-select" data-pick-append="${domMeta.idx}.teacherNotes">
+                <option value="">➕ निरीक्षण नोंद निवडा...</option>
+                ${obsList.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('')}
+              </select>
+              <button type="button" class="picker-btn" data-clear-dom-field="${domMeta.idx}.teacherNotes">✕ पुसा</button>
+            </div>
+            <textarea data-dom-field="${domMeta.idx}.teacherNotes" style="min-height:150px;" placeholder="विद्यार्थ्याच्या कृती, आवड व प्रगतीबद्दल शिक्षकांच्या निरीक्षण नोंदी निवडा किंवा लिहा...">${esc(dom.teacherNotes)}</textarea>
+            <div class="print-mirror">${esc(dom.teacherNotes)}</div>
+          </div>
+        </div>
+
+        <div class="assess-block">
+          <div style="font-size:12px; font-weight:800; color:var(--brown); margin-bottom:6px;">⭕ तुम्ही हा उपक्रम कसा केला हे दर्शवणाऱ्या चित्राभोवती गोल करा:</div>
+          ${buildAssessRow(domMeta.idx, 'self', dom.selfAssess)}
+          <div style="height:10px; border-bottom:1.5px solid var(--border); margin-bottom:10px;"></div>
+          <div style="font-size:12px; font-weight:800; color:var(--brown); margin-bottom:6px;">⭕ तुमच्या मित्राने/मैत्रिणीने हा उपक्रम कसा केला हे दर्शवणाऱ्या चित्राभोवती गोल करा:</div>
+          ${buildAssessRow(domMeta.idx, 'peer', dom.peerAssess)}
+        </div>
+
+        <div class="sub-banner">पालक / काळजीवाहकांचे निरीक्षण</div>
+        <div style="background:#fff; border:1.5px solid var(--border); border-radius:10px; padding:10px;">
+          <div style="font-size:12px; font-weight:700; color:var(--brown);">योग्य पर्यायासमोर खूण (✓) करा: तुमच्या घरी खालीलपैकी कोणती साधने उपलब्ध आहेत?</div>
+          <div class="home-res-grid">
+            ${HOME_RESOURCES.map(res => {
+              const chk = dom.parentObs.resources.includes(res.id);
+              return `<label class="home-res-card ${chk ? 'checked' : ''}">
+                <span style="font-size:20px;">${res.icon}</span>
+                <span>${res.label}</span>
+                <input type="checkbox" data-parent-res="${domMeta.idx}.${res.id}" ${chk ? 'checked' : ''} style="accent-color:var(--saffron);" />
+              </label>`;
+            }).join('')}
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label>इतर कोणतेही साधन (कृपया नमूद करा):</label>
+              <input type="text" data-dom-field="${domMeta.idx}.parentObs.other" value="${esc(dom.parentObs.other)}" />
+            </div>
+            <div class="field">
+              <label>पालकांचा अभिप्राय / शेरा:</label>
+              <div class="picker-bar no-print" style="margin-bottom:4px; padding:3px 5px;">
+                <select class="picker-select" data-pick-append="${domMeta.idx}.parentObs.remarks">
+                  <option value="">➕ पालक अभिप्राय निवडा...</option>
+                  ${PARENT_TEMPLATES.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('')}
+                </select>
+              </div>
+              <textarea data-dom-field="${domMeta.idx}.parentObs.remarks" style="min-height:46px;" placeholder="पालकांचा अभिप्राय...">${esc(dom.parentObs.remarks)}</textarea>
+              <div class="print-mirror">${esc(dom.parentObs.remarks)}</div>
+            </div>
+          </div>
+        </div>
+      `;
+      return pageWrapper(domMeta.evenPage, PAGE_META[domMeta.evenPage].title, html, `पृष्ठ ${toMarathiDigits(domMeta.evenPage)} — अभिप्राय व निरीक्षण (${domMeta.short})`);
+    }
+
+    function buildPage15(stu) {
+      const awLv = computeAbilityOverall(stu, 'awareness');
+      const seLv = computeAbilityOverall(stu, 'sensitivity');
+      const crLv = computeAbilityOverall(stu, 'creativity');
+
+      const html = `
+        <div class="section-banner">भाग-क — शैक्षणिक वर्षाचा सारांश</div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+          <div style="font-size:12px; color:var(--muted);">मुख्य कार्यक्षमता वर्णने (विद्यार्थ्याच्या क्षमतेवर आधारित शिक्षकांचे गुणात्मक अभिप्राय)</div>
+          <button type="button" id="btn-autodraft-partc" class="btn-print-page no-print">✨ भाग-ब मधून स्वयंचलित सारांश तयार करा</button>
+        </div>
+
+        <div class="grid-3" style="background:#fff; border:1.5px solid var(--border); border-radius:10px; padding:10px; margin-bottom:12px;">
+          <div>${svgProficiencyCircle(awLv, 'जागरूकता')}</div>
+          <div>${svgProficiencyCircle(seLv, 'संवेदनशीलता')}</div>
+          <div>${svgProficiencyCircle(crLv, 'सर्जनशीलता')}</div>
+        </div>
+
+        <div class="grid-2">
+          ${DOMAINS.map((dm, i) => `
+            <div class="field" style="background:#fff; border:1px solid var(--border); border-radius:8px; padding:8px;">
+              <label style="font-size:12.5px; margin-bottom:3px;">${esc(dm.title)}</label>
+              <textarea data-partc-idx="${i}" style="min-height:74px;" placeholder="विद्यार्थ्याची बलस्थाने व सुधारणेची क्षेत्रे लिहा...">${esc(stu.partC.summaries[i])}</textarea>
+              <div class="print-mirror">${esc(stu.partC.summaries[i])}</div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div style="font-size:11px; color:var(--muted); margin-top:8px;">
+          टीप: शैक्षणिक वर्षाच्या अखेरीस सर्व विकास क्षेत्रांचा वर्णनात्मक सारांश जागरूकता, संवेदनशीलता आणि सर्जनशीलता या ३ क्षमतांच्या संदर्भात द्यावा.
+        </div>
+      `;
+      return pageWrapper(15, PAGE_META[15].title, html, 'पृष्ठ १५ — भाग-क: शैक्षणिक वर्षाचा सारांश');
+    }
+
+    function buildCreditTable(stu, key, title, ncrfLevel, perDomainCredits, creditPts, matchGrade) {
+      const arr = stu.credits[key] || Array(6).fill('');
+      let earnedSum = 0;
+      arr.forEach(v => { const n = parseFloat(v); if (!isNaN(n)) earnedSum += n; });
+      const isCurrent = matchGrade && stu.partA1.grade === matchGrade;
+      const totalCredits = (perDomainCredits * 6).toFixed(1);
+      const maxPts = (creditPts * 6).toFixed(2);
+
+      return `
+        <div class="credit-card ${isCurrent ? 'current-grade' : ''}">
+          <div class="credit-card-head">
+            <div style="font-weight:800; font-size:13.5px; color:var(--brown);">
+              ${esc(title)}
+              ${isCurrent ? '<span class="current-grade-badge">★ सध्याचा वर्ग</span>' : ''}
+            </div>
+            <div class="no-print" style="display:flex; gap:6px;">
+              <button type="button" class="btn-outline" data-credit-fill="${key}.${creditPts}" style="padding:3px 8px; font-size:11px;">✓ पूर्ण श्रेयांक भरा</button>
+              <button type="button" class="btn-outline" data-credit-clear="${key}" style="padding:3px 8px; font-size:11px;">✕ पुसा</button>
+            </div>
+          </div>
+          <div class="table-wrap" style="margin:4px 0 0;">
+            <table class="hpc-table">
+              <thead>
+                <tr>
+                  <th>क्षेत्र (Domain)</th>
+                  <th>श्रेयांक (Credits)</th>
+                  <th>NCrF स्तर</th>
+                  <th>श्रेयांक गुण (स्तंभ २ × ३)</th>
+                  <th>विद्यार्थ्याने मिळवलेले श्रेयांक गुण</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${DOMAINS.map((dm, i) => `
+                  <tr>
+                    <td class="left"><strong>${esc(dm.title)}</strong></td>
+                    <td>${perDomainCredits}</td>
+                    <td>${ncrfLevel}</td>
+                    <td>${creditPts}</td>
+                    <td><input type="number" step="0.05" min="0" max="${creditPts}" class="att-input" style="width:74px;" data-credit="${key}.${i}" value="${esc(arr[i])}" /></td>
+                  </tr>
+                `).join('')}
+                <tr style="background:#FFF3E8;">
+                  <td class="left"><strong>एकूण</strong></td>
+                  <td><strong>${totalCredits}</strong></td>
+                  <td><strong>${ncrfLevel}</strong></td>
+                  <td><strong>${maxPts}</strong></td>
+                  <td id="credit-sum-${key}"><strong>${earnedSum > 0 ? earnedSum.toFixed(2) : '-'}</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildPage16(stu) {
+      const html = `
+        <div class="section-banner">HPC द्वारा मिळवलेले श्रेयांक — एकत्रित NCrF आराखडा (इयत्ता १ ते ५)</div>
+        <div class="table-wrap">
+          <table class="hpc-table">
+            <thead>
+              <tr>
+                <th>स्तर / शिक्षण कार्यक्रम</th>
+                <th>इयत्ता / वार्षिक श्रेयांक</th>
+                <th>सामान्य राष्ट्रीय श्रेयांक पातळी (NCrF)</th>
+                <th>मिळवलेले श्रेयांक गुण</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>३ वर्षे पूर्व-प्राथमिक (८०० तास/वर्ष) — पायाभूत स्तर</td><td>बालवाटिका / ८१</td><td>0.1</td><td>8</td></tr>
+              <tr><td>प्राथमिक शाळा इयत्ता १ ली (८०० तास/वर्ष) — पायाभूत स्तर</td><td>इयत्ता १ ली / २७</td><td>0.2</td><td>5 (5.4)</td></tr>
+              <tr><td>प्राथमिक शाळा इयत्ता २ री (८०० तास/वर्ष) — पायाभूत स्तर</td><td>इयत्ता २ री / २७</td><td>0.4</td><td>11 (10.8)</td></tr>
+              <tr style="background:#FFF8F0;"><td>पूर्वतयारी स्तर इयत्ता ३ री (१,००० तास/वर्ष)</td><td>इयत्ता ३ री / ३३</td><td>0.6</td><td>19.8</td></tr>
+              <tr style="background:#FFF8F0;"><td>पूर्वतयारी स्तर इयत्ता ४ थी (१,००० तास/वर्ष)</td><td>इयत्ता ४ थी / ३३</td><td>0.8</td><td>26.4</td></tr>
+              <tr style="background:#FFF8F0;"><td>पूर्वतयारी स्तर इयत्ता ५ वी (१,००० तास/वर्ष)</td><td>इयत्ता ५ वी / ३३</td><td>1.0</td><td>33.0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="font-size:11.5px; color:var(--muted); margin:6px 0 10px;">टीप: प्रत्येक शैक्षणिक वर्षाचे एकूण श्रेयांक सर्व ६ विकास क्षेत्रांमध्ये समान रीतीने विभागले गेले आहेत.</div>
+        ${buildCreditTable(stu, 'bv1', 'बालवाटिका १ (BALVATIKA 1)', '0.1', 4.5, 0.45, 'BV1')}
+      `;
+      return pageWrapper(16, PAGE_META[16].title, html, 'पृष्ठ १६ — एकत्रित NCrF आराखडा व बालवाटिका १');
+    }
+
+    function buildPage17(stu) {
+      const html = `
+        <div class="section-banner">पायाभूत स्तर श्रेयांक — बालवाटिका २ व ३</div>
+        ${buildCreditTable(stu, 'bv2', 'बालवाटिका २ (BALVATIKA 2)', '0.1', 4.5, 0.45, 'BV2')}
+        ${buildCreditTable(stu, 'bv3', 'बालवाटिका ३ (BALVATIKA 3)', '0.1', 4.5, 0.45, 'BV3')}
+      `;
+      return pageWrapper(17, PAGE_META[17].title, html, 'पृष्ठ १७ — श्रेयांक (बालवाटिका २ व ३)');
+    }
+
+    function buildPage18(stu) {
+      const html = `
+        <div class="section-banner">पायाभूत स्तर श्रेयांक — इयत्ता १ ली व २ री</div>
+        ${buildCreditTable(stu, 'g1', 'इयत्ता १ ली (GRADE 1)', '0.2', 4.5, 0.9, 'Grade 1')}
+        ${buildCreditTable(stu, 'g2', 'इयत्ता २ री (GRADE 2)', '0.4', 4.5, 1.8, 'Grade 2')}
+      `;
+      return pageWrapper(18, PAGE_META[18].title, html, 'पृष्ठ १८ — पायाभूत स्तर श्रेयांक (इयत्ता १ ली व २ री)');
+    }
+
+    function buildPage19(stu) {
+      const html = `
+        <div class="section-banner">पूर्वतयारी स्तर (Preparatory Stage) — HPC द्वारा मिळवलेले श्रेयांक</div>
+        <div style="font-size:12px; color:var(--brown); background:#FFF6EE; border-left:4px solid var(--saffron); padding:8px 10px; border-radius:6px; margin-bottom:10px;">
+          राष्ट्रीय श्रेयांक आराखडा (NCrF) नुसार पूर्वतयारी स्तरासाठी (इयत्ता ३ री ते ५ वी) वार्षिक <strong>१,००० अध्ययन तास = ३३ श्रेयांक</strong> निर्धारित आहेत. हे श्रेयांक सर्व ६ विकास क्षेत्रांमध्ये प्रत्येकी <strong>५.५ श्रेयांक</strong> याप्रमाणे समान विभागले आहेत.
+        </div>
+        ${buildCreditTable(stu, 'g3', 'इयत्ता ३ री (GRADE 3)', '0.6', 5.5, 3.3, 'Grade 3')}
+        ${buildCreditTable(stu, 'g4', 'इयत्ता ४ थी (GRADE 4)', '0.8', 5.5, 4.4, 'Grade 4')}
+      `;
+      return pageWrapper(19, PAGE_META[19].title, html, 'पृष्ठ १९ — पूर्वतयारी स्तर श्रेयांक (इयत्ता ३ री व ४ थी)');
+    }
+
+    function buildPage20(stu) {
+      const sumArr = (arr) => (arr || []).reduce((acc, v) => { const n = parseFloat(v); return acc + (isNaN(n) ? 0 : n); }, 0);
+      const rows = [
+        { label: 'बालवाटिका १', key: 'bv1', max: 2.70 },
+        { label: 'बालवाटिका २', key: 'bv2', max: 2.70 },
+        { label: 'बालवाटिका ३', key: 'bv3', max: 2.70 },
+        { label: 'इयत्ता १ ली', key: 'g1', max: 5.40 },
+        { label: 'इयत्ता २ री', key: 'g2', max: 10.80 },
+        { label: 'इयत्ता ३ री', key: 'g3', max: 19.80 },
+        { label: 'इयत्ता ४ थी', key: 'g4', max: 26.40 },
+        { label: 'इयत्ता ५ वी', key: 'g5', max: 33.00 }
+      ];
+      let grandEarned = 0, grandMax = 0;
+      const summaryRows = rows.map(r => {
+        const earned = sumArr(stu.credits[r.key]);
+        grandEarned += earned;
+        grandMax += r.max;
+        return `<tr>
+          <td class="left"><strong>${r.label}</strong></td>
+          <td>${r.max.toFixed(2)}</td>
+          <td><strong>${earned > 0 ? earned.toFixed(2) : '-'}</strong></td>
+        </tr>`;
+      }).join('');
+
+      const teacherName = stu.partA1.teacherCode || CLASS_TEACHERS[stu.partA1.grade] || '';
+
+      const html = `
+        <div class="section-banner">पूर्वतयारी स्तर श्रेयांक — इयत्ता ५ वी व संचित सारांश</div>
+        ${buildCreditTable(stu, 'g5', 'इयत्ता ५ वी (GRADE 5)', '1.0', 5.5, 5.5, 'Grade 5')}
+
+        <div class="sub-banner">संचित श्रेयांक सारांश (बालवाटिका १ ते इयत्ता ५ वी)</div>
+        <div class="table-wrap">
+          <table class="hpc-table">
+            <thead>
+              <tr>
+                <th>इयत्ता / वर्ग</th>
+                <th>कमाल श्रेयांक गुण</th>
+                <th>विद्यार्थ्याने मिळवलेले श्रेयांक गुण</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${summaryRows}
+              <tr style="background:#FFF3E8;">
+                <td class="left"><strong>एकूण संचित श्रेयांक गुण</strong></td>
+                <td><strong>${grandMax.toFixed(2)}</strong></td>
+                <td><strong>${grandEarned > 0 ? grandEarned.toFixed(2) : '-'}</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sub-banner">अधिकृत स्वाक्षरी व प्रमाणपत्र</div>
+        <div class="sign-grid">
+          <div class="sign-box">
+            <div>वर्गशिक्षकांची स्वाक्षरी</div>
+            <div style="font-size:11px; font-weight:600; color:var(--muted);">${esc(teacherName)}</div>
+          </div>
+          <div class="sign-box">
+            <div>मुख्याध्यापकांची स्वाक्षरी</div>
+            <div style="font-size:11px; font-weight:600; color:var(--muted);">श्री. कुबडे बी. के. (जि. प. प्रा. शा. महागाव)</div>
+          </div>
+          <div class="sign-box">
+            <div>पालकांची स्वाक्षरी</div>
+            <div style="font-size:11px; font-weight:600; color:var(--muted);">दिनांक: ____ / ____ / २०२__</div>
+          </div>
+        </div>
+      `;
+      return pageWrapper(20, PAGE_META[20].title, html, 'पृष्ठ २० — इयत्ता ५ वी श्रेयांक, संचित सारांश व स्वाक्षरी');
+    }
+
+    function buildPage21() {
+      const html = `
+        <div class="section-banner">प्रकाशन तपशील व मुख्य समिती (Core Team)</div>
+        <div style="background:#fff; border:1.5px solid var(--border); border-radius:10px; padding:14px; font-size:12.5px; line-height:1.6;">
+          <div style="text-align:center; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid var(--border);">
+            <div style="font-weight:800; font-size:15px; color:var(--brown);">राष्ट्रीय शैक्षणिक संशोधन व प्रशिक्षण परिषद (NCERT)</div>
+            <div>ऑगस्ट २०२५ • श्रावण, शक १९४७ • ISBN: 978-93-5292-894-1</div>
+            <div style="font-size:11.5px; color:var(--muted);">प्रकाशक: सचिव, राष्ट्रीय शैक्षणिक संशोधन व प्रशिक्षण परिषद, श्री अरबिंदो मार्ग, नवी दिल्ली ११००१६</div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <div class="sub-banner" style="margin-top:0;">शिक्षण मंत्रालय (भारत सरकार)</div>
+              <ul style="margin:4px 0; padding-left:18px; font-size:12px;">
+                <li>संजय कुमार — सचिव, शालेय शिक्षण व साक्षरता विभाग (DoSEL)</li>
+                <li>विपिन कुमार / अनिल कुमार सिंघल / आनंदराव व्ही. पाटील — अतिरिक्त सचिव</li>
+                <li>अर्चना शर्मा अवस्थी, अमरप्रीत दुग्गल, प्राची पांडे — सहसचिव</li>
+                <li>ए. श्रीजा — आर्थिक सल्लागार; अनुश्री राहा — उपसचिव; सुनील शर्मा — संचालक</li>
+              </ul>
+              <div class="sub-banner">NCERT व PARAKH</div>
+              <ul style="margin:4px 0; padding-left:18px; font-size:12px;">
+                <li>प्रा. दिनेश प्रसाद सकलानी — संचालक, NCERT</li>
+                <li>प्रा. श्रीधर श्रीवास्तव — सहसंचालक, NCERT</li>
+                <li>प्रा. इंद्राणी भादुरी — मुख्य कार्यकारी अधिकारी व प्रमुख, PARAKH (मुख्य समन्वयक)</li>
+                <li>प्रा. सुनीती सनवाल (DEE) व प्रा. रंजना अरोरा (DCSD), NCERT</li>
+              </ul>
+            </div>
+            <div>
+              <div class="sub-banner" style="margin-top:0;">भागीदार संस्था</div>
+              <ul style="margin:4px 0; padding-left:18px; font-size:12px;">
+                <li><strong>CBSE:</strong> राहुल सिंह, निधी छिब्बर, हिमांशू गुप्ता, प्रज्ञा एम. सिंह, श्वेता सिंह</li>
+                <li><strong>KVS:</strong> निधी पांडे, एन. आर. मुरली</li>
+                <li><strong>NVS:</strong> राजेश लखानी, विनायक गर्ग, ज्ञानेंद्र कुमार</li>
+                <li><strong>इतर:</strong> सर्व राज्ये/केंद्रशासित प्रदेश SCERT/SIE, समग्र शिक्षा, UNICEF</li>
+              </ul>
+              <div class="sub-banner">PARAKH तांत्रिक चमू व ETS</div>
+              <ul style="margin:4px 0; padding-left:18px; font-size:12px;">
+                <li>मीना यादव, भास्वती दे, झहरा काझमी, पुनीत भोला, अलंकिता उपाध्याय, साजिद खलील</li>
+                <li>अल्का सिंह, मधुसूदन, बिदिशा मजुमदार, आरती, दीपिका</li>
+                <li><strong>तांत्रिक संस्था:</strong> Educational Testing Service (ETS), प्रिन्स्टन, अमेरिका</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      `;
+      return pageWrapper(21, PAGE_META[21].title, html, 'पृष्ठ २१ — प्रकाशन व कोअर टीम');
+    }
+
+    function renderAllPages() {
+      const stu = getActiveStudent();
+      let html = '';
+      html += buildPage0(stu);
+      html += buildPage1(stu);
+      html += buildPage2(stu);
+      DOMAINS.forEach(dm => {
+        html += buildDomainOddPage(stu, dm);
+        html += buildDomainEvenPage(stu, dm);
+      });
+      html += buildPage15(stu);
+      html += buildPage16(stu);
+      html += buildPage17(stu);
+      html += buildPage18(stu);
+      html += buildPage19(stu);
+      html += buildPage20(stu);
+      html += buildPage21();
+      document.getElementById('pages-container').innerHTML = html;
+      initCanvases(stu);
+    }
+
+    function renderApp() {
+      renderClassPills();
+      renderStudentSelect();
+      renderSidebar();
+      renderAllPages();
+    }
+
+    /* ================= DRAWING CANVASES (PAGE 2) ================= */
+    const penColors = { me: '#2A1B12', family: '#2A1B12' };
+
+    function initCanvases(stu) {
+      ['me', 'family'].forEach(key => {
+        const canvas = document.getElementById('canvas-' + key);
+        if (!canvas) return;
+        const rect = canvas.parentElement.getBoundingClientRect();
+        canvas.width = Math.max(320, Math.floor(rect.width || 360));
+        canvas.height = 190;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        const saved = key === 'me' ? stu.partA2.meDrawing : stu.partA2.familyDrawing;
+        if (saved) {
+          const img = new Image();
+          img.onload = () => ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          img.src = saved;
+        }
+
+        let drawing = false;
+        const getPos = (e) => {
+          const r = canvas.getBoundingClientRect();
+          const cx = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+          const cy = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
+          return { x: cx * (canvas.width / r.width), y: cy * (canvas.height / r.height) };
+        };
+        const start = (e) => {
+          e.preventDefault();
+          drawing = true;
+          const p = getPos(e);
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+        };
+        const move = (e) => {
+          if (!drawing) return;
+          e.preventDefault();
+          const p = getPos(e);
+          ctx.strokeStyle = penColors[key];
+          ctx.lineWidth = penColors[key] === '#FFFFFF' ? 14 : 3;
+          ctx.lineCap = 'round';
+          ctx.lineTo(p.x, p.y);
+          ctx.stroke();
+        };
+        const end = () => {
+          if (!drawing) return;
+          drawing = false;
+          const dataUrl = canvas.toDataURL('image/png');
+          const cur = getActiveStudent();
+          if (key === 'me') cur.partA2.meDrawing = dataUrl;
+          else cur.partA2.familyDrawing = dataUrl;
+          saveState();
+        };
+
+        canvas.addEventListener('mousedown', start);
+        canvas.addEventListener('mousemove', move);
+        window.addEventListener('mouseup', end);
+        canvas.addEventListener('touchstart', start, { passive: false });
+        canvas.addEventListener('touchmove', move, { passive: false });
+        canvas.addEventListener('touchend', end);
+      });
+    }
+
+    /* ================= PRINTING ENGINE ================= */
+    function printPages(pageIds) {
+      if (!pageIds || !pageIds.length) {
+        showToast('कृपया किमान एक पृष्ठ निवडा.');
+        return;
+      }
+      document.querySelectorAll('textarea').forEach(ta => {
+        const next = ta.nextElementSibling;
+        if (next && next.classList.contains('print-mirror')) next.textContent = ta.value;
+      });
+      document.querySelectorAll('.hpc-page').forEach(sec => {
+        const pid = parseInt(sec.getAttribute('data-page-id'), 10);
+        sec.classList.toggle('print-active', pageIds.includes(pid));
+      });
+      document.body.classList.add('print-subset');
+      window.print();
+      setTimeout(() => {
+        document.body.classList.remove('print-subset');
+        document.querySelectorAll('.hpc-page.print-active').forEach(s => s.classList.remove('print-active'));
+      }, 400);
+    }
+
+    function openPrintModal() {
+      document.getElementById('print-checkbox-grid').innerHTML = PAGE_META.map(p => `
+        <label class="chip-label" style="width:100%;">
+          <input type="checkbox" class="pm-chk" value="${p.id}" checked />
+          <span>${esc(p.title)}</span>
+        </label>
+      `).join('');
+      document.getElementById('print-modal').classList.add('open');
+    }
+
+    /* ================= ROSTER MANAGER ================= */
+    function renderRosterTable() {
+      const q = (document.getElementById('roster-search').value || '').trim().toLowerCase();
+      const cf = document.getElementById('roster-class-filter').value;
+      const rows = appState.students.filter(s => {
+        if (cf !== 'ALL' && s.partA1.grade !== cf) return false;
+        if (!q) return true;
+        return (s.partA1.studentName || '').toLowerCase().includes(q) ||
+               (s.partA1.rollNo || '').toLowerCase().includes(q) ||
+               (s.partA1.regNo || '').toLowerCase().includes(q) ||
+               (s.partA1.apaarId || '').toLowerCase().includes(q) ||
+               (s.partA1.fatherName || '').toLowerCase().includes(q);
+      });
+      document.getElementById('roster-tbody').innerHTML = rows.map((s, idx) => `
+        <tr style="${s.id === appState.activeStudentId ? 'background:#FFF3E8;' : ''}">
+          <td>${toMarathiDigits(idx + 1)}</td>
+          <td>${esc(GRADE_LABELS[s.partA1.grade] || s.partA1.grade)}</td>
+          <td class="left"><strong>${esc(s.partA1.studentName)}</strong></td>
+          <td>${esc(s.partA1.gender)}</td>
+          <td class="left">${esc(s.partA1.fatherName || '-')} / ${esc(s.partA1.motherName || '-')}</td>
+          <td>${esc(s.partA1.regNo || s.partA1.apaarId || '-')}</td>
+          <td>
+            <button class="btn-outline" data-roster-select="${esc(s.id)}" style="padding:2px 6px; font-size:11px;">उघडा</button>
+            <button class="btn-outline" data-roster-edit="${esc(s.id)}" style="padding:2px 6px; font-size:11px;">संपादित</button>
+            <button class="btn-outline" data-roster-del="${esc(s.id)}" style="padding:2px 6px; font-size:11px; color:#C62828;">हटवा</button>
+          </td>
+        </tr>
+      `).join('') || '<tr><td colspan="7">कोणताही विद्यार्थी आढळला नाही.</td></tr>';
+    }
+
+    function openRosterForm(editStu) {
+      document.getElementById('roster-form-box').style.display = 'block';
+      document.getElementById('roster-form-title').textContent = editStu ? 'विद्यार्थी माहिती संपादित करा' : 'नवीन विद्यार्थी जोडा';
+      document.getElementById('rf-edit-id').value = editStu ? editStu.id : '';
+      document.getElementById('rf-name').value = editStu ? editStu.partA1.studentName : '';
+      document.getElementById('rf-grade').value = editStu ? editStu.partA1.grade : (appState.classFilter === 'ALL' ? 'Grade 1' : appState.classFilter);
+      document.getElementById('rf-gender').value = editStu ? editStu.partA1.gender : 'मुलगा';
+      document.getElementById('rf-father').value = editStu ? editStu.partA1.fatherName : '';
+      document.getElementById('rf-mother').value = editStu ? editStu.partA1.motherName : '';
+      document.getElementById('rf-dob').value = editStu ? editStu.partA1.dob : '';
+      document.getElementById('rf-roll').value = editStu ? editStu.partA1.rollNo : '';
+      document.getElementById('rf-reg').value = editStu ? editStu.partA1.regNo : '';
+      document.getElementById('rf-apaar').value = editStu ? editStu.partA1.apaarId : '';
+    }
+
+    function setNested(obj, path, value) {
+      const parts = path.split('.');
+      let cur = obj;
+      for (let i = 0; i < parts.length - 1; i++) {
+        if (!cur[parts[i]] || typeof cur[parts[i]] !== 'object') cur[parts[i]] = {};
+        cur = cur[parts[i]];
+      }
+      cur[parts[parts.length - 1]] = value;
+    }
+
+    function getNested(obj, path) {
+      const parts = path.split('.');
+      let cur = obj;
+      for (let i = 0; i < parts.length; i++) {
+        if (cur == null) return '';
+        cur = cur[parts[i]];
+      }
+      return cur == null ? '' : cur;
+    }
+
+    function appendUniqueLine(currentText, lineToAdd) {
+      const clean = (lineToAdd || '').trim();
+      if (!clean) return currentText || '';
+      const lines = (currentText || '').split('\n').map(s => s.trim()).filter(Boolean);
+      if (!lines.includes(clean)) lines.push(clean);
+      return lines.join('\n');
+    }
+
+    /* ================= EVENT LISTENERS ================= */
+    function bindEvents() {
+      document.getElementById('btn-toggle-sidebar').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('mobile-open'));
+      document.getElementById('btn-close-sidebar').addEventListener('click', () => document.getElementById('sidebar').classList.remove('mobile-open'));
+      document.getElementById('btn-print-current').addEventListener('click', () => printPages([appState.activePage]));
+      document.getElementById('btn-print-all').addEventListener('click', () => printPages(PAGE_META.map(p => p.id)));
+      document.getElementById('btn-open-print-modal').addEventListener('click', openPrintModal);
+      document.getElementById('btn-open-roster').addEventListener('click', () => {
+        document.getElementById('roster-form-box').style.display = 'none';
+        renderRosterTable();
+        document.getElementById('roster-modal').classList.add('open');
+      });
+
+      document.getElementById('btn-export-json').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'ZPPS_Mahagaon_HPC_Backup.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('बॅकअप फाईल डाउनलोड झाली.');
+      });
+
+      document.getElementById('input-import-json').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (parsed && Array.isArray(parsed.students) && parsed.students.length > 0) {
+              appState.students = parsed.students.map((s, i) => normalizeStudent(s, i));
+              appState.activeStudentId = appState.students[0].id;
+              appState.classFilter = 'ALL';
+              saveState();
+              renderApp();
+              showToast('बॅकअप यशस्वीरित्या आयात झाला.');
+            } else {
+              showToast('अवैध बॅकअप फाईल.');
+            }
+          } catch (err) {
+            showToast('फाईल वाचताना त्रुटी आली.');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('class-pills').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-class-filter]');
+        if (!btn) return;
+        appState.classFilter = btn.getAttribute('data-class-filter');
+        saveState();
+        renderApp();
+      });
+
+      document.getElementById('student-select').addEventListener('change', (e) => {
+        appState.activeStudentId = e.target.value;
+        saveState();
+        renderSidebar();
+        renderAllPages();
+      });
+
+      document.getElementById('btn-prev-student').addEventListener('click', () => {
+        const list = getFilteredStudents();
+        if (!list.length) return;
+        const i = list.findIndex(s => s.id === appState.activeStudentId);
+        appState.activeStudentId = list[(i - 1 + list.length) % list.length].id;
+        saveState();
+        renderStudentSelect();
+        renderSidebar();
+        renderAllPages();
+      });
+
+      document.getElementById('btn-next-student').addEventListener('click', () => {
+        const list = getFilteredStudents();
+        if (!list.length) return;
+        const i = list.findIndex(s => s.id === appState.activeStudentId);
+        appState.activeStudentId = list[(i + 1) % list.length].id;
+        saveState();
+        renderStudentSelect();
+        renderSidebar();
+        renderAllPages();
+      });
+
+      document.addEventListener('click', (e) => {
+        const closeBtn = e.target.closest('[data-close-modal]');
+        if (closeBtn) {
+          document.getElementById(closeBtn.getAttribute('data-close-modal')).classList.remove('open');
+          return;
+        }
+        const qp = e.target.closest('[data-quick-print]');
+        if (qp) {
+          e.stopPropagation();
+          printPages([parseInt(qp.getAttribute('data-quick-print'), 10)]);
+          return;
+        }
+        const goto = e.target.closest('[data-goto-page]');
+        if (goto) {
+          appState.activePage = parseInt(goto.getAttribute('data-goto-page'), 10);
+          saveState();
+          document.querySelectorAll('.hpc-page').forEach(sec => {
+            sec.classList.toggle('active-view', parseInt(sec.getAttribute('data-page-id'), 10) === appState.activePage);
+          });
+          renderSidebar();
+          document.getElementById('sidebar').classList.remove('mobile-open');
+          if (appState.activePage === 2) initCanvases(getActiveStudent());
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        const presetBtn = e.target.closest('[data-print-preset]');
+        if (presetBtn) {
+          const p = presetBtn.getAttribute('data-print-preset');
+          const stuGrade = getActiveStudent().partA1.grade;
+          const isPrep = stuGrade === 'Grade 3' || stuGrade === 'Grade 4' || stuGrade === 'Grade 5';
+          document.querySelectorAll('.pm-chk').forEach(chk => {
+            const id = parseInt(chk.value, 10);
+            if (p === 'all') chk.checked = true;
+            else if (p === 'none') chk.checked = false;
+            else if (p === 'partA') chk.checked = id >= 1 && id <= 2;
+            else if (p === 'partB') chk.checked = id >= 3 && id <= 14;
+            else if (p === 'partC') chk.checked = id >= 15 && id <= 20;
+            else if (p === 'smart') chk.checked = (id >= 0 && id <= 16) || (isPrep ? (id === 19 || id === 20) : (id === 18));
+          });
+          return;
+        }
+        const fillBtn = e.target.closest('[data-credit-fill]');
+        if (fillBtn) {
+          const [key, pts] = fillBtn.getAttribute('data-credit-fill').split('.');
+          getActiveStudent().credits[key] = Array(6).fill(pts);
+          saveState();
+          renderAllPages();
+          renderSidebar();
+          showToast('पूर्ण श्रेयांक भरले गेले.');
+          return;
+        }
+        const clrBtn = e.target.closest('[data-credit-clear]');
+        if (clrBtn) {
+          const key = clrBtn.getAttribute('data-credit-clear');
+          getActiveStudent().credits[key] = Array(6).fill('');
+          saveState();
+          renderAllPages();
+          renderSidebar();
+          showToast('श्रेयांक पुसले गेले.');
+          return;
+        }
+        const toggleDrawer = e.target.closest('[data-toggle-drawer]');
+        if (toggleDrawer) {
+          const dr = document.getElementById(toggleDrawer.getAttribute('data-toggle-drawer'));
+          if (dr) dr.classList.toggle('open');
+          return;
+        }
+        const clrDomField = e.target.closest('[data-clear-dom-field]');
+        if (clrDomField) {
+          const path = clrDomField.getAttribute('data-clear-dom-field');
+          const dot = path.indexOf('.');
+          const dIdx = parseInt(path.slice(0, dot), 10);
+          const subPath = path.slice(dot + 1);
+          setNested(getActiveStudent().domains[dIdx], subPath, '');
+          saveState();
+          renderAllPages();
+          renderSidebar();
+          return;
+        }
+        const qfOut = e.target.closest('[data-quickfill-outcomes]');
+        if (qfOut) {
+          const dIdx = parseInt(qfOut.getAttribute('data-quickfill-outcomes'), 10);
+          const stu = getActiveStudent();
+          const dom = stu.domains[dIdx];
+          const bankGroups = DOMAIN_BANK[dIdx] || [];
+          const activeGroups = dom.goals.length > 0
+            ? dom.goals.map(gi => bankGroups[gi]).filter(Boolean)
+            : bankGroups;
+          let txt = dom.learningOutcomes || '';
+          activeGroups.forEach(g => g.outcomes.forEach(o => { txt = appendUniqueLine(txt, o); }));
+          dom.learningOutcomes = txt;
+          saveState();
+          renderAllPages();
+          renderSidebar();
+          showToast('निवडलेल्या उद्दिष्टांनुसार अध्ययन निष्पत्ती भरल्या.');
+          return;
+        }
+        const chipBtn = e.target.closest('[data-chip-append]');
+        if (chipBtn) {
+          const path = chipBtn.getAttribute('data-chip-append');
+          const val = chipBtn.getAttribute('data-chip-val');
+          const dot = path.indexOf('.');
+          const dIdx = parseInt(path.slice(0, dot), 10);
+          const subPath = path.slice(dot + 1);
+          const dom = getActiveStudent().domains[dIdx];
+          setNested(dom, subPath, appendUniqueLine(getNested(dom, subPath), val));
+          saveState();
+          renderAllPages();
+          renderSidebar();
+          return;
+        }
+        const rubFillAll = e.target.closest('[data-rubric-fill-all]');
+        if (rubFillAll) {
+          const dIdx = parseInt(rubFillAll.getAttribute('data-rubric-fill-all'), 10);
+          const dom = getActiveStudent().domains[dIdx];
+          const rBank = RUBRIC_BANK[dIdx] || {};
+          ABILITIES.forEach(ab => {
+            LEVELS.forEach(lv => {
+              const opts = (rBank[ab.key] && rBank[ab.key][lv.key]) || [];
+              if (opts.length) dom.rubric[ab.key][lv.key] = opts[0];
+            });
+          });
+          saveState();
+          renderAllPages();
+          renderSidebar();
+          showToast('सर्व नमुना मूल्यमापन निकष भरले गेले.');
+          return;
+        }
+        const rubClrAll = e.target.closest('[data-rubric-clear-all]');
+        if (rubClrAll) {
+          const dIdx = parseInt(rubClrAll.getAttribute('data-rubric-clear-all'), 10);
+          const dom = getActiveStudent().domains[dIdx];
+          ABILITIES.forEach(ab => {
+            dom.rubric[ab.key].level = '';
+            LEVELS.forEach(lv => { dom.rubric[ab.key][lv.key] = ''; });
+          });
+          saveState();
+          renderAllPages();
+          renderSidebar();
+          showToast('मूल्यमापन निकष पुसले गेले.');
+          return;
+        }
+        const rubToggle = e.target.closest('[data-rubric-toggle]');
+        if (rubToggle) {
+          const [dIdx, ab, lv] = rubToggle.getAttribute('data-rubric-toggle').split('.');
+          const r = getActiveStudent().domains[+dIdx].rubric[ab];
+          r.level = r.level === lv ? '' : lv;
+          saveState();
+          renderAllPages();
+          renderSidebar();
+          return;
+        }
+        const aSingle = e.target.closest('[data-assess-single]');
+        if (aSingle) {
+          const [dIdx, kind, field, val] = aSingle.getAttribute('data-assess-single').split('.');
+          const obj = kind === 'self' ? getActiveStudent().domains[+dIdx].selfAssess : getActiveStudent().domains[+dIdx].peerAssess;
+          obj[field] = obj[field] === val ? '' : val;
+          saveState();
+          renderAllPages();
+          renderSidebar();
+          return;
+        }
+        const aMulti = e.target.closest('[data-assess-multi]');
+        if (aMulti) {
+          const [dIdx, kind, field, val] = aMulti.getAttribute('data-assess-multi').split('.');
+          const obj = kind === 'self' ? getActiveStudent().domains[+dIdx].selfAssess : getActiveStudent().domains[+dIdx].peerAssess;
+          const pos = obj[field].indexOf(val);
+          if (pos >= 0) obj[field].splice(pos, 1);
+          else obj[field].push(val);
+          saveState();
+          renderAllPages();
+          renderSidebar();
+          return;
+        }
+        const penBtn = e.target.closest('[data-pen-color]');
+        if (penBtn) {
+          const wrap = penBtn.closest('[data-tools-for]');
+          if (wrap) {
+            penColors[wrap.getAttribute('data-tools-for')] = penBtn.getAttribute('data-pen-color');
+            wrap.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+            if (penBtn.classList.contains('color-dot')) penBtn.classList.add('active');
+          }
+          return;
+        }
+        const clearBtn = e.target.closest('[data-canvas-clear]');
+        if (clearBtn) {
+          const key = clearBtn.getAttribute('data-canvas-clear');
+          const stu = getActiveStudent();
+          if (key === 'me') stu.partA2.meDrawing = '';
+          else stu.partA2.familyDrawing = '';
+          saveState();
+          initCanvases(stu);
+          return;
+        }
+        if (e.target.closest('#btn-autodraft-partc')) {
+          const stu = getActiveStudent();
+          const lvMap = { beginner: 'प्रारंभिक', proficient: 'प्रवीण', advanced: 'प्रगत' };
+          DOMAINS.forEach((dm, i) => {
+            const dom = stu.domains[i];
+            const aw = lvMap[dom.rubric.awareness.level] || 'निरीक्षणाधीन';
+            const se = lvMap[dom.rubric.sensitivity.level] || 'निरीक्षणाधीन';
+            const cr = lvMap[dom.rubric.creativity.level] || 'निरीक्षणाधीन';
+            const note = dom.teacherNotes ? ' विशेष नोंद: ' + dom.teacherNotes : '';
+            stu.partC.summaries[i] = `${stu.partA1.studentName} याची/तिची ${dm.short} या क्षेत्रातील प्रगती समाधानकारक आहे. जागरूकता: ${aw}, संवेदनशीलता: ${se}, सर्जनशीलता: ${cr}.${note}`;
+          });
+          saveState();
+          renderAllPages();
+          renderSidebar();
+          showToast('भाग-ब मधून स्वयंचलित सारांश तयार झाला.');
+          return;
+        }
+        const rSel = e.target.closest('[data-roster-select]');
+        if (rSel) {
+          appState.activeStudentId = rSel.getAttribute('data-roster-select');
+          appState.classFilter = 'ALL';
+          saveState();
+          document.getElementById('roster-modal').classList.remove('open');
+          renderApp();
+          return;
+        }
+        const rEdit = e.target.closest('[data-roster-edit]');
+        if (rEdit) {
+          const st = appState.students.find(s => s.id === rEdit.getAttribute('data-roster-edit'));
+          if (st) openRosterForm(st);
+          return;
+        }
+        const rDel = e.target.closest('[data-roster-del]');
+        if (rDel) {
+          if (appState.students.length <= 1) { showToast('किमान एक विद्यार्थी असणे आवश्यक आहे.'); return; }
+          const id = rDel.getAttribute('data-roster-del');
+          const st = appState.students.find(s => s.id === id);
+          openConfirm('विद्यार्थी हटवा', `"${st ? st.partA1.studentName : ''}" यांची नोंद कायमची हटवायची का?`, () => {
+            appState.students = appState.students.filter(s => s.id !== id);
+            if (appState.activeStudentId === id) appState.activeStudentId = appState.students[0].id;
+            saveState();
+            renderApp();
+            renderRosterTable();
+            showToast('विद्यार्थी हटवला गेला.');
+          });
+        }
+      });
+
+      document.getElementById('btn-run-selected-print').addEventListener('click', () => {
+        const ids = Array.from(document.querySelectorAll('.pm-chk:checked')).map(c => parseInt(c.value, 10));
+        document.getElementById('print-modal').classList.remove('open');
+        printPages(ids);
+      });
+
+      document.getElementById('btn-confirm-yes').addEventListener('click', () => {
+        document.getElementById('confirm-modal').classList.remove('open');
+        if (typeof confirmCallback === 'function') confirmCallback();
+        confirmCallback = null;
+      });
+
+      document.getElementById('roster-search').addEventListener('input', renderRosterTable);
+      document.getElementById('roster-class-filter').addEventListener('change', renderRosterTable);
+      document.getElementById('btn-toggle-add-stu').addEventListener('click', () => openRosterForm(null));
+      document.getElementById('btn-cancel-rf').addEventListener('click', () => { document.getElementById('roster-form-box').style.display = 'none'; });
+
+      document.getElementById('btn-save-rf').addEventListener('click', () => {
+        const name = document.getElementById('rf-name').value.trim();
+        if (!name) { showToast('कृपया विद्यार्थ्याचे नाव टाका.'); return; }
+        const editId = document.getElementById('rf-edit-id').value;
+        const data = {
+          studentName: name,
+          grade: document.getElementById('rf-grade').value,
+          gender: document.getElementById('rf-gender').value,
+          fatherName: document.getElementById('rf-father').value.trim(),
+          motherName: document.getElementById('rf-mother').value.trim(),
+          dob: document.getElementById('rf-dob').value,
+          rollNo: document.getElementById('rf-roll').value.trim() || String(appState.students.length + 1),
+          regNo: document.getElementById('rf-reg').value.trim(),
+          apaarId: document.getElementById('rf-apaar').value.trim()
+        };
+        if (editId) {
+          const st = appState.students.find(s => s.id === editId);
+          if (st) {
+            Object.assign(st.partA1, data);
+            st.partA1.teacherCode = CLASS_TEACHERS[data.grade] || st.partA1.teacherCode;
+            if (data.dob) {
+              st.partA2.age = calcAgeFromDob(data.dob);
+              st.partA2.birthday = formatMarathiBirthday(data.dob);
+            }
+          }
+          showToast('विद्यार्थी माहिती अद्ययावत झाली.');
+        } else {
+          const fresh = normalizeStudent({ partA1: data }, appState.students.length);
+          appState.students.push(fresh);
+          appState.activeStudentId = fresh.id;
+          showToast(`"${name}" यांची नोंदणी झाली.`);
+        }
+        document.getElementById('roster-form-box').style.display = 'none';
+        saveState();
+        renderApp();
+        renderRosterTable();
+      });
+
+      document.getElementById('btn-reset-roster').addEventListener('click', () => {
+        openConfirm('मूळ ६३ विद्यार्थी रीसेट करा', 'यामुळे जि. प. प्रा. शाळा, महागावचे मूळ ६३ विद्यार्थी पुन्हा लोड होतील. पुढे जायचे का?', () => {
+          appState.students = buildDefaultStudents();
+          appState.activeStudentId = appState.students[0].id;
+          appState.classFilter = 'ALL';
+          saveState();
+          renderApp();
+          renderRosterTable();
+          showToast('मूळ ६३ विद्यार्थी यादी पुनर्संचयित झाली.');
+        });
+      });
+
+      const container = document.getElementById('pages-container');
+
+      container.addEventListener('input', (e) => {
+        const el = e.target;
+        const stu = getActiveStudent();
+
+        if (el.tagName === 'TEXTAREA' && el.nextElementSibling && el.nextElementSibling.classList.contains('print-mirror')) {
+          el.nextElementSibling.textContent = el.value;
+        }
+        if (el.hasAttribute('data-field')) {
+          const path = el.getAttribute('data-field');
+          setNested(stu, path, el.value);
+          if (path === 'partA1.dob') {
+            stu.partA2.age = calcAgeFromDob(el.value);
+            stu.partA2.birthday = formatMarathiBirthday(el.value);
+          }
+          if (path === 'partA1.studentName' || path === 'partA1.rollNo') renderStudentSelect();
+          saveState();
+          return;
+        }
+        if (el.hasAttribute('data-att')) {
+          const key = el.getAttribute('data-att');
+          const idx = parseInt(el.getAttribute('data-idx'), 10);
+          stu.attendance[key][idx] = el.value;
+          let ts = 0, tp = 0;
+          stu.attendance.schoolDays.forEach((v, i) => {
+            const s = parseFloat(v), p = parseFloat(stu.attendance.presentDays[i]);
+            if (!isNaN(s)) ts += s;
+            if (!isNaN(p)) tp += p;
+            const cell = document.getElementById('att-pct-' + i);
+            if (cell) cell.textContent = (s > 0 && !isNaN(p)) ? Math.round((p / s) * 100) + '%' : '-';
+          });
+          const sEl = document.getElementById('att-total-school');
+          const pEl = document.getElementById('att-total-present');
+          const pctEl = document.getElementById('att-total-pct');
+          if (sEl) sEl.innerHTML = `<strong>${ts || '-'}</strong>`;
+          if (pEl) pEl.innerHTML = `<strong>${tp || '-'}</strong>`;
+          if (pctEl) pctEl.innerHTML = `<strong>${ts > 0 ? Math.round((tp / ts) * 100) + '%' : '-'}</strong>`;
+          saveState();
+          return;
+        }
+        if (el.hasAttribute('data-friend-idx')) {
+          stu.partA2.friends[parseInt(el.getAttribute('data-friend-idx'), 10)] = el.value;
+          saveState();
+          return;
+        }
+        if (el.hasAttribute('data-dom-field')) {
+          const path = el.getAttribute('data-dom-field');
+          const dot = path.indexOf('.');
+          setNested(stu.domains[parseInt(path.slice(0, dot), 10)], path.slice(dot + 1), el.value);
+          saveState();
+          return;
+        }
+        if (el.hasAttribute('data-rubric-text')) {
+          const [dIdx, ab, lv] = el.getAttribute('data-rubric-text').split('.');
+          stu.domains[+dIdx].rubric[ab][lv] = el.value;
+          saveState();
+          return;
+        }
+        if (el.hasAttribute('data-partc-idx')) {
+          stu.partC.summaries[parseInt(el.getAttribute('data-partc-idx'), 10)] = el.value;
+          saveState();
+          return;
+        }
+        if (el.hasAttribute('data-credit')) {
+          const [k, i] = el.getAttribute('data-credit').split('.');
+          stu.credits[k][+i] = el.value;
+          let sum = 0;
+          stu.credits[k].forEach(v => { const n = parseFloat(v); if (!isNaN(n)) sum += n; });
+          const sumEl = document.getElementById('credit-sum-' + k);
+          if (sumEl) sumEl.innerHTML = `<strong>${sum > 0 ? sum.toFixed(2) : '-'}</strong>`;
+          saveState();
+        }
+      });
+
+      container.addEventListener('change', (e) => {
+        const el = e.target;
+        const stu = getActiveStudent();
+
+        if (el.hasAttribute('data-field') && el.type === 'radio') {
+          setNested(stu, el.getAttribute('data-field'), el.value);
+          if (el.getAttribute('data-field') === 'partA1.grade') {
+            stu.partA1.teacherCode = CLASS_TEACHERS[el.value] || stu.partA1.teacherCode;
+            renderClassPills();
+            renderStudentSelect();
+          }
+          saveState();
+          return;
+        }
+        if (el.hasAttribute('data-interest')) {
+          const val = el.getAttribute('data-interest');
+          if (el.checked) { if (!stu.interests.selected.includes(val)) stu.interests.selected.push(val); }
+          else { stu.interests.selected = stu.interests.selected.filter(x => x !== val); }
+          saveState();
+          renderSidebar();
+          return;
+        }
+        if (el.hasAttribute('data-dom-goal')) {
+          const dIdx = parseInt(el.getAttribute('data-dom-goal'), 10);
+          const gIdx = parseInt(el.getAttribute('data-goal-idx'), 10);
+          const arr = stu.domains[dIdx].goals;
+          if (el.checked) { if (!arr.includes(gIdx)) arr.push(gIdx); }
+          else { stu.domains[dIdx].goals = arr.filter(x => x !== gIdx); }
+          saveState();
+          renderAllPages();
+          renderSidebar();
+          return;
+        }
+        if (el.hasAttribute('data-pick-append')) {
+          const val = el.value;
+          if (!val) return;
+          const path = el.getAttribute('data-pick-append');
+          const dot = path.indexOf('.');
+          const dIdx = parseInt(path.slice(0, dot), 10);
+          const subPath = path.slice(dot + 1);
+          const dom = stu.domains[dIdx];
+          setNested(dom, subPath, appendUniqueLine(getNested(dom, subPath), val));
+          el.value = '';
+          saveState();
+          renderAllPages();
+          renderSidebar();
+          return;
+        }
+        if (el.hasAttribute('data-drawer-check')) {
+          const path = el.getAttribute('data-drawer-check');
+          const dot = path.indexOf('.');
+          const dIdx = parseInt(path.slice(0, dot), 10);
+          const subPath = path.slice(dot + 1);
+          const dom = stu.domains[dIdx];
+          const val = el.value.trim();
+          let lines = (getNested(dom, subPath) || '').split('\n').map(s => s.trim()).filter(Boolean);
+          if (el.checked) {
+            if (!lines.includes(val)) lines.push(val);
+          } else {
+            lines = lines.filter(l => l !== val);
+          }
+          setNested(dom, subPath, lines.join('\n'));
+          saveState();
+          const ta = container.querySelector(`textarea[data-dom-field="${path}"]`);
+          if (ta) {
+            ta.value = lines.join('\n');
+            if (ta.nextElementSibling && ta.nextElementSibling.classList.contains('print-mirror')) {
+              ta.nextElementSibling.textContent = ta.value;
+            }
+          }
+          renderSidebar();
+          return;
+        }
+        if (el.hasAttribute('data-rubric-pick')) {
+          const val = el.value;
+          if (!val) return;
+          const [dIdx, ab, lv] = el.getAttribute('data-rubric-pick').split('.');
+          const r = stu.domains[+dIdx].rubric[ab];
+          r[lv] = val;
+          r.level = lv;
+          saveState();
+          renderAllPages();
+          renderSidebar();
+          return;
+        }
+        if (el.hasAttribute('data-rubric-level')) {
+          const [dIdx, ab] = el.getAttribute('data-rubric-level').split('.');
+          stu.domains[+dIdx].rubric[ab].level = el.value;
+          saveState();
+          renderAllPages();
+          renderSidebar();
+          return;
+        }
+        if (el.hasAttribute('data-parent-res')) {
+          const [dIdx, resId] = el.getAttribute('data-parent-res').split('.');
+          const arr = stu.domains[+dIdx].parentObs.resources;
+          if (el.checked) { if (!arr.includes(resId)) arr.push(resId); }
+          else { stu.domains[+dIdx].parentObs.resources = arr.filter(x => x !== resId); }
+          saveState();
+          renderAllPages();
+          renderSidebar();
+          return;
+        }
+        if (el.hasAttribute('data-photo-upload')) {
+          const file = el.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            stu.partA1.photo = reader.result;
+            saveState();
+            renderAllPages();
+            showToast('छायाचित्र जतन झाले.');
+          };
+          reader.readAsDataURL(file);
+          return;
+        }
+        if (el.hasAttribute('data-canvas-photo')) {
+          const key = el.getAttribute('data-canvas-photo');
+          const file = el.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            if (key === 'me') stu.partA2.meDrawing = reader.result;
+            else stu.partA2.familyDrawing = reader.result;
+            saveState();
+            initCanvases(stu);
+            showToast('चित्र अपलोड झाले.');
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderApp();
+      bindEvents();
+    });
+  })();
+  </script>
+</body>
+</html>
